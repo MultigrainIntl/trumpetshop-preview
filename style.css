@@ -236,3 +236,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 /* Martin Committee page */
 .mc-lede { max-width: 60ch; color: var(--ink-2); margin: 0 0 16px; }
 .mc-intro { max-width: 720px; background: var(--sample); border: 1px dashed #c9b57a; padding: 14px 16px; margin: 0 0 24px; font-size: 15px; }
+.mc-history-inner { }
+.mc-history p { margin: 0 0 14px; max-width: 64ch; }
+.mc-history h2 { margin-bottom: 18px; }
+.mc-sources { font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 20px; }
