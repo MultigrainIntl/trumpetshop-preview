@@ -3,6 +3,9 @@ backend:
   name: github
   repo: MultigrainIntl/trumpetshop-preview
   branch: main
+  # Username/password sign-in via Sveltia CMS Additions on Cloudflare (Worker: trumpetshop-login).
+  auth_type: additions
+  base_url: https://trumpetshop-login.george-5b8.workers.dev
 
 # Photos are saved in the site's images/horns folder.
 media_folder: /images/horns
@@ -45,7 +48,7 @@ collections:
           - { label: Available, value: available }
           - { label: On hold (invoice sent), value: on_hold }
           - { label: Sold, value: sold }
-          - { label: Archived (old listing, not for sale), value: archived }
+          - { label: 'Archived (old listing, not for sale)', value: archived }
       - { name: description, label: Description and condition notes, widget: text, required: false, hint: 'In your own words: condition, how it plays, what is included.' }
       - name: condition
         label: eBay condition
