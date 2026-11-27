@@ -18,10 +18,18 @@
   function words(q) { return clean(q).split(' ').filter(Boolean); }
   function byId(id) { for (var i = 0; i < H.length; i++) { if (H[i].id === id) return H[i]; } return null; }
 
+  // Photos are saved as /images/horns/<file>; strip the leading slash so they work under any site address.
+  function photoUrl(p) { return String(p).replace(/^\/+/, ''); }
+  var STATUS = { on_hold: 'On hold', sold: 'Sold' };
+
   function card(h) {
     var href = 'horn.html#' + encodeURIComponent(h.id);
+    var pic = (h.photos && h.photos.length)
+      ? '<img class="horn-photo" src="' + esc(photoUrl(h.photos[0])) + '" alt="' + esc(h.name) + '" loading="lazy">'
+      : '<div class="slot"><span>Photo: ' + esc(h.make) + ' #' + esc(h.item_no) + '</span></div>';
+    var badge = STATUS[h.status] ? '<span class="badge">' + STATUS[h.status] + '</span>' : '';
     return '<li class="horn">' +
-      '<a class="title" href="' + href + '" tabindex="-1" aria-hidden="true"><div class="slot"><span>Photo: ' + esc(h.make) + ' #' + esc(h.item_no) + '</span></div></a>' +
+      '<a class="title pic" href="' + href + '" tabindex="-1" aria-hidden="true">' + pic + badge + '</a>' +
       '<a class="title" href="' + href + '"><h3>' + esc(h.name) + '</h3></a>' +
       '<p class="meta">' + esc(short(h.description)) + '</p>' +
       '<div class="row"><span class="item-no">#' + esc(h.item_no) + '</span><span class="price">' + money(h.price) + '</span></div>' +
@@ -45,5 +53,5 @@
     });
   }
 
-  window.TTS = { H: H, esc: esc, money: money, card: card, matches: matches, words: words, byId: byId, takeQuery: takeQuery };
+  window.TTS = { H: H, esc: esc, money: money, card: card, matches: matches, words: words, byId: byId, takeQuery: takeQuery, photoUrl: photoUrl, STATUS: STATUS };
 })();

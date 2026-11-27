@@ -1,0 +1,71 @@
+# The Trumpet Shop staff page (Sveltia CMS). Docs: https://sveltiacms.app/docs
+backend:
+  name: github
+  repo: MultigrainIntl/trumpetshop-preview
+  branch: main
+
+# Photos are saved in the site's images/horns folder.
+media_folder: /images/horns
+public_folder: /images/horns
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 25000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2400
+          height: 2400
+
+collections:
+  - name: horns
+    label: Horns
+    label_singular: Horn
+    description: Every horn on the website. Add a horn, change a price or photos, or mark it sold.
+    folder: horns
+    format: json
+    extension: json
+    identifier_field: item_no
+    slug: '{{item_no}}'
+    summary: '{{name}} · ${{price}} · {{status}}'
+    sortable_fields: [name, price, status, make]
+    fields:
+      - { name: item_no, label: Item number, widget: string, hint: 'As printed on the tag, e.g. 149-56755. This becomes the page address, so set it once.' }
+      - { name: name, label: Name, widget: string, hint: 'Make, model, finish, year. e.g. Bach Stradivarius 37 Silver + Case ~1970' }
+      - { name: make, label: Make, widget: string, hint: 'e.g. Bach, Martin, Courtois' }
+      - { name: price, label: Price (US dollars), widget: number, value_type: int, min: 0 }
+      - name: status
+        label: Status
+        widget: select
+        default: available
+        options:
+          - { label: Available, value: available }
+          - { label: On hold (invoice sent), value: on_hold }
+          - { label: Sold, value: sold }
+          - { label: Archived (old listing, not for sale), value: archived }
+      - { name: description, label: Description and condition notes, widget: text, required: false, hint: 'In your own words: condition, how it plays, what is included.' }
+      - name: condition
+        label: eBay condition
+        widget: select
+        required: false
+        hint: Needed only to send the horn to eBay. Choose it yourself; we never guess.
+        options:
+          - { label: Used – Excellent, value: USED_EXCELLENT }
+          - { label: Used – Very good, value: USED_VERY_GOOD }
+          - { label: Used – Good, value: USED_GOOD }
+          - { label: Used – Acceptable, value: USED_ACCEPTABLE }
+          - { label: Seller refurbished, value: SELLER_REFURBISHED }
+          - { label: New, value: NEW }
+          - { label: New (other), value: NEW_OTHER }
+          - { label: For parts / not working, value: FOR_PARTS_OR_NOT_WORKING }
+      - name: photos
+        label: Photos
+        widget: image
+        multiple: true
+        required: false
+        hint: First photo is the main one (full horn, bell to the left). Drag to reorder. Up to 24.
+      - { name: source_page, label: Old site page, widget: hidden, required: false }
+      - { name: archived, label: Old site date, widget: hidden, required: false }

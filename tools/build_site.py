@@ -1,0 +1,41 @@
+"""Build horns.js from the horn files in horns/*.json.
+
+Run by the GitHub job on every save (.github/workflows/pages.yml), or by hand:
+  python3 -I tools/build_site.py
+Each file horns/<id>.json is one horn; <id> (the file name) is used in page links.
+Bad files are reported and skipped; the build fails only if no horns load at all.
+"""
+import json, os, sys
+
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+folder = os.path.join(root, "horns")
+horns, problems = [], []
+for fn in sorted(os.listdir(folder)):
+    if not fn.endswith(".json"):
+        continue
+    try:
+        h = json.load(open(os.path.join(folder, fn), encoding="utf-8"))
+    except ValueError as e:
+        problems.append(f"{fn}: not valid JSON ({e})")
+        continue
+    missing = [k for k in ("item_no", "name", "price") if h.get(k) in (None, "")]
+    if missing:
+        problems.append(f"{fn}: missing {', '.join(missing)}")
+        continue
+    h["id"] = fn[:-5]
+    h.setdefault("make", h["name"].split()[0])
+    h.setdefault("description", "")
+    h.setdefault("status", "available")
+    h["photos"] = [p for p in (h.get("photos") or []) if p]
+    horns.append(h)
+
+if not horns:
+    sys.exit("No horns loaded. " + " | ".join(problems))
+
+with open(os.path.join(root, "horns.js"), "w", encoding="utf-8") as f:
+    f.write("/* Built by tools/build_site.py from horns/*.json. Do not edit by hand. */\n")
+    f.write("window.HORNS = " + json.dumps(horns, ensure_ascii=False) + ";\n")
+
+print(f"{len(horns)} horns built into horns.js")
+for p in problems:
+    print("SKIPPED:", p)

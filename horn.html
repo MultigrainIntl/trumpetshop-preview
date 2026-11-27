@@ -52,6 +52,11 @@
 
     <div class="product">
       <section class="gallery" aria-label="Photos">
+        <div id="gallery-real" hidden>
+          <a id="main-link" href="#" target="_blank" rel="noopener" title="Open full size"><img id="main-photo" class="main-photo" src="" alt=""></a>
+          <ul class="thumbs real" id="real-thumbs"></ul>
+        </div>
+        <div id="gallery-placeholder">
         <div class="slot" role="img" aria-label="Photo placeholder: main photo"><span>Charley's photo 01 · full horn, side view, bell to the left</span></div>
         <ul class="thumbs">
           <li><div class="slot square" role="img" aria-label="Photo placeholder 02"><span>02 other side</span></div></li>
@@ -64,6 +69,7 @@
           <li><div class="slot square" role="img" aria-label="Photo placeholder 09"><span>09 flaws</span></div></li>
           <li><div class="slot square" role="img" aria-label="Photo placeholder 10"><span>10 in case</span></div></li>
         </ul>
+        </div>
       </section>
 
       <div class="buy">
@@ -74,7 +80,7 @@
 
         <div class="pricing">
           <span class="price" id="h-price"></span>
-          <span class="status archived">Archived listing</span>
+          <span class="status" id="h-status"></span>
           <span class="item-no">Item #<span id="h-item"></span></span>
         </div>
 
@@ -215,8 +221,38 @@
     set('h-item', h.item_no);
     set('l-item', '#' + h.item_no);
     set('l-make', h.make);
-    set('h-desc', h.description ? '"' + h.description + '"' : 'No condition notes on the old listing.');
-    set('h-src', "The shop's note on the old site's " + pageName(h.source_page) + ', archived ' + monthYear(h.archived) + '.');
+    set('h-desc', h.description ? '"' + h.description + '"' : 'No condition notes yet.');
+    set('h-src', h.source_page
+      ? "The shop's note on the old site's " + pageName(h.source_page) + ', archived ' + monthYear(h.archived) + '.'
+      : "The shop's own notes.");
+    var STAT = { available: ['Available', ''], on_hold: ['On hold', 'hold'], sold: ['Sold', 'sold'], archived: ['Archived listing', 'archived'] };
+    var st = STAT[h.status] || STAT.available;
+    var stEl = document.getElementById('h-status');
+    stEl.textContent = st[0];
+    stEl.className = 'status ' + st[1];
+
+    var photos = h.photos || [];
+    document.getElementById('gallery-real').hidden = !photos.length;
+    document.getElementById('gallery-placeholder').hidden = !!photos.length;
+    if (photos.length) {
+      var show = function (i) {
+        var url = T.photoUrl(photos[i]);
+        var img = document.getElementById('main-photo');
+        img.src = url;
+        img.alt = h.name + ', photo ' + (i + 1) + ' of ' + photos.length;
+        document.getElementById('main-link').href = url;
+        Array.prototype.forEach.call(document.querySelectorAll('#real-thumbs button'), function (b, j) {
+          b.setAttribute('aria-current', j === i ? 'true' : 'false');
+        });
+      };
+      document.getElementById('real-thumbs').innerHTML = photos.length < 2 ? '' : photos.map(function (p, i) {
+        return '<li><button type="button" data-i="' + i + '" aria-label="Show photo ' + (i + 1) + '"><img src="' + T.esc(T.photoUrl(p)) + '" alt="" loading="lazy"></button></li>';
+      }).join('');
+      Array.prototype.forEach.call(document.querySelectorAll('#real-thumbs button'), function (b) {
+        b.addEventListener('click', function () { show(+b.getAttribute('data-i')); });
+      });
+      show(0);
+    }
     document.getElementById('f-item').value = h.name + ' · #' + h.item_no;
     document.getElementById('h-mail').href = 'mailto:info@thetrumpetshop.com?subject=' + encodeURIComponent('Item ' + h.item_no);
     window.scrollTo(0, 0);
