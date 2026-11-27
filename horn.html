@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horn — The Trumpet Shop</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="has-mobile-ask">
+
+<div class="sample-bar" role="note">
+  <div class="inner"><strong>Design sample, not a live site.</strong> This listing and price come from the old site's archived pages and are not current. Striped boxes mark where Charley's photos go.</div>
+</div>
+
+<header class="site-head">
+  <div class="inner">
+    <a class="wordmark" href="index.html" aria-label="The Trumpet Shop, home">
+      <b>The Trumpet Shop</b>
+      <span>Used, vintage &amp; new trumpets</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="horns.html" aria-current="page">Used &amp; vintage</a>
+      <a href="horns.html">New horns</a>
+      <a href="horns.html">Mouthpieces</a>
+      <a href="index.html#how">About</a>
+      <a href="#ask">Contact</a>
+    </nav>
+    <div class="head-contact"><a href="tel:+12018701456">(201) 870-1456</a></div>
+    <form class="search" role="search" action="horns.html" id="search-form">
+      <label class="sr-only" for="q">Search horns</label>
+      <input id="q" name="q" type="search" placeholder="Search: make, model, year, item #" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <div class="inner" id="not-found" hidden>
+    <div class="section">
+      <h1 class="page-title">We couldn't find that horn.</h1>
+      <p><a href="horns.html">See all used &amp; vintage horns</a></p>
+    </div>
+  </div>
+
+  <div id="horn-view">
+  <div class="inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="horns.html">Used &amp; vintage</a> › <span id="crumb-make"></span></nav>
+
+    <div class="product">
+      <section class="gallery" aria-label="Photos">
+        <div class="slot" role="img" aria-label="Photo placeholder: main photo"><span>Charley's photo 01 · full horn, side view, bell to the left</span></div>
+        <ul class="thumbs">
+          <li><div class="slot square" role="img" aria-label="Photo placeholder 02"><span>02 other side</span></div></li>
+          <li><div class="slot square" role="img" aria-label="Photo placeholder 03"><span>03 three-quarter</span></div></li>
+          <li><div class="slot square" role="img" aria-label="Photo placeholder 04"><span>04 valves</span></div></li>
+          <li><div class="slot square" role="img" aria-label="Photo placeholder 05"><span>05 bell stamp</span></div></li>
+          <li><div class="slot square" role="img" aria-label="Photo placeholder 06"><span>06 serial</span></div></li>
+          <li><div class="slot square" role="img" aria-label="Photo placeholder 07"><span>07 leadpipe</span></div></li>
+          <li><div class="slot square" role="img" aria-label="Photo placeholder 08"><span>08 slides</span></div></li>
+          <li><div class="slot square" role="img" aria-label="Photo placeholder 09"><span>09 flaws</span></div></li>
+          <li><div class="slot square" role="img" aria-label="Photo placeholder 10"><span>10 in case</span></div></li>
+        </ul>
+      </section>
+
+      <div class="buy">
+        <div>
+          <p class="eyebrow">Used &amp; vintage · <span id="eyebrow-make"></span></p>
+          <h1 id="h-name"></h1>
+        </div>
+
+        <div class="pricing">
+          <span class="price" id="h-price"></span>
+          <span class="status archived">Archived listing</span>
+          <span class="item-no">Item #<span id="h-item"></span></span>
+        </div>
+
+        <a class="btn" href="#ask" id="ask-btn">Ask about this horn</a>
+        <p class="reach">Or call <a href="tel:+12018701456">(201) 870-1456</a> · <a id="h-mail" href="mailto:info@thetrumpetshop.com">info@TheTrumpetShop.com</a></p>
+
+        <section class="card" aria-labelledby="cond-title">
+          <h2 id="cond-title">Condition</h2>
+          <div class="part">
+            <h3>What we found</h3>
+            <p class="quote" id="h-desc"></p>
+            <p class="src" id="h-src"></p>
+          </div>
+          <div class="part">
+            <dl class="ledger">
+              <div><dt>Item number</dt><dd id="l-item"></dd></div>
+              <div><dt>Make</dt><dd id="l-make"></dd></div>
+              <div><dt>Bore</dt><dd class="unknown">Not measured</dd></div>
+              <div><dt>Bell</dt><dd class="unknown">Not measured</dd></div>
+              <div><dt>Valves</dt><dd class="unknown">Not recorded</dd></div>
+              <div><dt>Inspected by</dt><dd class="unknown">Not recorded</dd></div>
+              <div><dt>Inspection date</dt><dd class="unknown">Not recorded</dd></div>
+            </dl>
+          </div>
+          <div class="part">
+            <h3>History &amp; research</h3>
+            <p class="src">Nothing recorded yet. Facts about this horn's era appear here only with a source.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="buy-title">
+    <div class="inner">
+      <div class="section-head"><h2 id="buy-title">How buying works</h2></div>
+      <ol class="steps">
+        <li><b>Ask about the horn</b><span>Send a message below, call, or email.</span></li>
+        <li><b>We check it</b><span>We confirm every horn in person before we invoice, and answer your questions.</span></li>
+        <li><b>We email an invoice</b><span>The horn is held for you while you pay.</span></li>
+        <li><b>It ships</b><span>Expedited shipping with full insurance.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="ask" aria-labelledby="ask-title">
+    <div class="inner">
+      <div class="section-head"><h2 id="ask-title">Ask about this horn</h2></div>
+      <form class="inquiry" id="inquiry" novalidate>
+        <div class="field">
+          <label for="f-item">Horn</label>
+          <input id="f-item" name="item" type="text" value="" readonly>
+        </div>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+          <span class="form-note" id="f-name-err"></span>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+          <span class="form-note" id="f-email-err"></span>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone (optional)</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="f-msg">Your question (optional)</label>
+          <textarea id="f-msg" name="message"></textarea>
+        </div>
+        <button class="btn" type="submit">Send</button>
+        <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="inner">The Trumpet Shop · Design sample v0.2, November 2026</div>
+</footer>
+
+<div class="mobile-ask" id="mobile-ask" aria-label="Ask about this horn">
+  <span class="price" id="m-price"></span>
+  <a class="btn" href="#ask" id="ask-btn-m">Ask about this horn</a>
+</div>
+
+<script src="horns.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var T = window.TTS;
+  var PAGES = { 'UsedHorns.html': 'Used Horns', 'WhatsNew.html': "What's New" };
+  function pageName(p) {
+    if (PAGES[p]) return PAGES[p];
+    var m = /UsedHorns-(\d+)\.html/.exec(p);
+    return m ? 'Used Horns page ' + m[1] : p;
+  }
+  function monthYear(d) {
+    var dt = new Date(d + 'T12:00:00');
+    return isNaN(dt) ? d : dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  }
+  function set(id, text) { document.getElementById(id).textContent = text; }
+
+  function render() {
+    var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (id === 'ask') return;
+    var h = T.byId(id);
+    document.getElementById('horn-view').hidden = !h;
+    document.getElementById('mobile-ask').hidden = !h;
+    document.getElementById('not-found').hidden = !!h;
+    if (!h) { document.title = 'Horn not found — The Trumpet Shop'; return; }
+    document.title = h.name + ' — The Trumpet Shop';
+    set('crumb-make', h.make);
+    set('eyebrow-make', h.make);
+    set('h-name', h.name);
+    set('h-price', T.money(h.price));
+    set('m-price', T.money(h.price));
+    set('h-item', h.item_no);
+    set('l-item', '#' + h.item_no);
+    set('l-make', h.make);
+    set('h-desc', h.description ? '"' + h.description + '"' : 'No condition notes on the old listing.');
+    set('h-src', "The shop's note on the old site's " + pageName(h.source_page) + ', archived ' + monthYear(h.archived) + '.');
+    document.getElementById('f-item').value = h.name + ' · #' + h.item_no;
+    document.getElementById('h-mail').href = 'mailto:info@thetrumpetshop.com?subject=' + encodeURIComponent('Item ' + h.item_no);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', render);
+  render();
+
+  var form = document.getElementById('inquiry');
+  var name = document.getElementById('f-name');
+  var email = document.getElementById('f-email');
+  ['ask-btn', 'ask-btn-m'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('ask').scrollIntoView();
+      name.focus({ preventScroll: true });
+    });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    document.getElementById('f-name-err').textContent = '';
+    document.getElementById('f-email-err').textContent = '';
+    if (!name.value.trim()) {
+      document.getElementById('f-name-err').textContent = 'Please enter your name so we know who to reply to.';
+      ok = false;
+    }
+    if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
+      document.getElementById('f-email-err').textContent = 'Please enter an email address like name@example.com.';
+      ok = false;
+    }
+    if (!ok) { (name.value.trim() ? email : name).focus(); return; }
+    document.getElementById('form-status').textContent = 'Sample only: on the real site this sends your question to the shop. Nothing was sent.';
+  });
+})();
+</script>
+</body>
+</html>

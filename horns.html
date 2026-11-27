@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Used &amp; vintage horns — The Trumpet Shop</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sample-bar" role="note">
+  <div class="inner"><strong>Design sample, not a live site.</strong> These horns and prices come from the old site's archived pages (2009 to 2023) and are not current. Striped boxes mark where Charley's photos go.</div>
+</div>
+
+<header class="site-head">
+  <div class="inner">
+    <a class="wordmark" href="index.html" aria-label="The Trumpet Shop, home">
+      <b>The Trumpet Shop</b>
+      <span>Used, vintage &amp; new trumpets</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="horns.html" aria-current="page">Used &amp; vintage</a>
+      <a href="horns.html">New horns</a>
+      <a href="horns.html">Mouthpieces</a>
+      <a href="index.html#how">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="head-contact"><a href="tel:+12018701456">(201) 870-1456</a></div>
+    <form class="search" role="search" action="horns.html" id="search-form">
+      <label class="sr-only" for="q">Search horns</label>
+      <input id="q" name="q" type="search" placeholder="Search: make, model, year, item #" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <section class="section first" aria-labelledby="all-title">
+    <div class="inner">
+      <div class="section-head">
+        <h1 id="all-title" class="page-title">Used &amp; vintage horns</h1>
+        <div class="sorter">
+          <label for="sort">Sort</label>
+          <select id="sort">
+            <option value="make">Make, A to Z</option>
+            <option value="low">Price, low to high</option>
+            <option value="high">Price, high to low</option>
+          </select>
+        </div>
+      </div>
+      <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+      <ul class="catalogue" id="catalogue-all"></ul>
+    </div>
+  </section>
+</main>
+
+<section class="band" id="contact" aria-labelledby="contact-title">
+  <div class="inner">
+    <div>
+      <h2 id="contact-title">Don't see what you're looking for?</h2>
+      <p>Tell us what you're after and ask us anything.</p>
+    </div>
+    <div class="lines">
+      <a href="tel:+12018701456">(201) 870-1456</a>
+      <a href="mailto:info@thetrumpetshop.com">info@TheTrumpetShop.com</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="inner">The Trumpet Shop · Design sample v0.2, November 2026</div>
+</footer>
+
+<script src="horns.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var T = window.TTS;
+  var list = document.getElementById('catalogue-all');
+  var input = document.getElementById('q');
+  var sort = document.getElementById('sort');
+  var status = document.getElementById('search-status');
+
+  function sorted(arr) {
+    var a = arr.slice();
+    if (sort.value === 'low') a.sort(function (x, y) { return x.price - y.price; });
+    else if (sort.value === 'high') a.sort(function (x, y) { return y.price - x.price; });
+    else a.sort(function (x, y) { return (x.make + x.name).localeCompare(y.make + y.name); });
+    return a;
+  }
+  function run() {
+    var q = input.value.trim();
+    var w = T.words(q);
+    var shown = T.H.filter(function (h) { return T.matches(h, w); });
+    list.innerHTML = sorted(shown).map(T.card).join('');
+    if (!w.length) status.textContent = T.H.length + ' horns.';
+    else if (shown.length) status.textContent = shown.length + (shown.length === 1 ? ' horn matches ' : ' horns match ') + '"' + q + '".';
+    else status.textContent = 'No horns match "' + q + '". Try a make, a model, a year or an item number, or call us and ask.';
+  }
+  input.addEventListener('input', run);
+  sort.addEventListener('change', run);
+  document.getElementById('search-form').addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  var start = T.takeQuery();
+  if (start) input.value = start;
+  run();
+})();
+</script>
+</body>
+</html>

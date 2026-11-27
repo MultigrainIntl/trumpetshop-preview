@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Trumpet Shop — Used, vintage and new trumpets</title>
+<meta name="description" content="Used, vintage and new trumpets, flugelhorns and mouthpieces, chosen and checked by trumpet players.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sample-bar" role="note">
+  <div class="inner"><strong>Design sample, not a live site.</strong> Horns, prices and contact details are from the old site's archived pages (April 2023) and are not current. Striped boxes mark where Charley's photos go.</div>
+</div>
+
+<header class="site-head">
+  <div class="inner">
+    <a class="wordmark" href="index.html" aria-label="The Trumpet Shop, home">
+      <b>The Trumpet Shop</b>
+      <span>Used, vintage &amp; new trumpets</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="horns.html">Used &amp; vintage</a>
+      <a href="horns.html">New horns</a>
+      <a href="horns.html">Mouthpieces</a>
+      <a href="#how">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="head-contact"><a href="tel:+12018701456">(201) 870-1456</a></div>
+    <form class="search" role="search" action="horns.html" id="search-form">
+      <label class="sr-only" for="q">Search horns</label>
+      <input id="q" name="q" type="search" placeholder="Search: make, model, year, item #" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="inner">
+      <div class="slot" role="img" aria-label="Photo placeholder: main photo of a horn"><span>Charley's photo goes here · main shot, bell to the left</span></div>
+      <div>
+        <p class="eyebrow">The Trumpet Shop</p>
+        <h1 id="hero-title">By trumpet players, for trumpet players.</h1>
+        <p>We help you find a horn that suits the way you play. Every used horn we sell is checked and in excellent playing condition before it leaves us.</p>
+        <p><a href="horns.html">See all our horns</a></p>
+        <p class="motto">Making the trumpet world a better place.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="featured" aria-labelledby="featured-title">
+    <div class="inner">
+      <div class="section-head">
+        <h2 id="featured-title">Horns in the shop</h2>
+        <a href="horns.html" id="all-link">All used &amp; vintage horns</a>
+      </div>
+      <ul class="catalogue" id="featured-list"></ul>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="inner">
+      <div class="section-head"><h2 id="how-title">How we work</h2></div>
+      <div class="work">
+        <blockquote>
+          <p>Many players want a horn or mouthpiece that really fits their own style of playing. But who will spend the time to help find your needle in the haystack? Here, we're on your side.</p>
+          <footer>From the shop's welcome</footer>
+        </blockquote>
+        <dl class="facts">
+          <div><dt>Help choosing</dt><dd>We'll help you pick the right horn, based on how each one actually plays.</dd></div>
+          <div><dt>Every horn checked</dt><dd>Every used horn is in excellent playing condition before it's offered.</dd></div>
+          <div><dt>Shipping</dt><dd>Every item goes out by expedited shipping with full insurance.</dd></div>
+          <div><dt>New horns</dt><dd>Taylor, Marcinkiewicz, Calicchio, B&amp;S, Scherzer and Couesnon, plus Greg Black and Patrick mouthpieces.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="band" id="contact" aria-labelledby="contact-title">
+  <div class="inner">
+    <div>
+      <h2 id="contact-title">Ask us about any horn.</h2>
+      <p>Tell us what you're looking for, or ask about a horn you've seen here.</p>
+    </div>
+    <div class="lines">
+      <a href="tel:+12018701456">(201) 870-1456</a>
+      <a href="mailto:info@thetrumpetshop.com">info@TheTrumpetShop.com</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="inner">The Trumpet Shop · Design sample v0.2, November 2026</div>
+</footer>
+
+<script src="horns.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var T = window.TTS;
+  var FEATURED = ['149-56755', '235-159701', '078-3563', '164-824745'];
+  document.getElementById('featured-list').innerHTML =
+    FEATURED.map(T.byId).filter(Boolean).map(T.card).join('');
+  document.getElementById('all-link').textContent = 'All ' + T.H.length + ' used & vintage horns';
+})();
+</script>
+
+</body>
+</html>
