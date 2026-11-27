@@ -6,7 +6,9 @@
   "status": "on_hold",
   "description": "Excellent early Elkhart. Corporation bell.",
   "condition": "",
-  "photos": [],
+  "photos": [
+    "/images/horns/pasted-image-1795821398085.webp"
+  ],
   "source_page": "UsedHorns.html",
   "archived": "2023-04-01"
 }
