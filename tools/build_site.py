@@ -37,5 +37,18 @@ with open(os.path.join(root, "horns.js"), "w", encoding="utf-8") as f:
     f.write("window.HORNS = " + json.dumps(horns, ensure_ascii=False) + ";\n")
 
 print(f"{len(horns)} horns built into horns.js")
+
+# On GitHub's build machine only: stamp a version on style.css, site.js and horns.js links,
+# so browsers fetch the new files after every save instead of showing an old saved copy.
+version = (os.environ.get("GITHUB_SHA") or "")[:8]
+if version:
+    for fn in os.listdir(root):
+        if fn.endswith(".html"):
+            path = os.path.join(root, fn)
+            html = open(path, encoding="utf-8").read()
+            for asset in ("style.css", "site.js", "horns.js"):
+                html = html.replace(f'"{asset}"', f'"{asset}?v={version}"')
+            open(path, "w", encoding="utf-8").write(html)
+    print(f"Stamped version {version} on page assets")
 for p in problems:
     print("SKIPPED:", p)
