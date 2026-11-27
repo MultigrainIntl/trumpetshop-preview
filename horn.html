@@ -80,6 +80,7 @@
 
         <a class="btn" href="#ask" id="ask-btn">Ask about this horn</a>
         <p class="reach">Or call <a href="tel:+12018701456">(201) 870-1456</a> · <a id="h-mail" href="mailto:info@thetrumpetshop.com">info@TheTrumpetShop.com</a></p>
+        <button type="button" class="btn ghost" id="ebay-btn" aria-controls="ebay-panel" aria-expanded="false">Send to eBay (shop staff)</button>
 
         <section class="card" aria-labelledby="cond-title">
           <h2 id="cond-title">Condition</h2>
@@ -107,6 +108,23 @@
       </div>
     </div>
   </div>
+
+  <section class="section ebay" id="ebay-panel" aria-labelledby="ebay-title" hidden>
+    <div class="inner">
+      <div class="section-head">
+        <h2 id="ebay-title">Send to eBay</h2>
+        <span class="practice">Practice mode · nothing is sent</span>
+      </div>
+      <p class="ebay-lede">This is what the tool sends to the shop's eBay account for this horn. It creates a <strong>draft</strong>. Charley reviews it on eBay and publishes it himself.</p>
+      <ol class="ebay-steps" id="ebay-steps"></ol>
+      <div class="ebay-draft">
+        <h3>The eBay draft</h3>
+        <dl class="ledger" id="ebay-fields"></dl>
+        <h4>Listing description</h4>
+        <div class="ebay-desc" id="ebay-desc"></div>
+      </div>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="buy-title">
     <div class="inner">
@@ -203,8 +221,57 @@
     document.getElementById('h-mail').href = 'mailto:info@thetrumpetshop.com?subject=' + encodeURIComponent('Item ' + h.item_no);
     window.scrollTo(0, 0);
   }
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', function () { render(); closeEbay(); });
   render();
+
+  /* Send to eBay preview: mirrors tools/ebay_push.py (same title limit, description and checks). */
+  var ebayBtn = document.getElementById('ebay-btn');
+  var ebayPanel = document.getElementById('ebay-panel');
+  function closeEbay() { ebayPanel.hidden = true; ebayBtn.setAttribute('aria-expanded', 'false'); }
+  function ebayTitle(name) {
+    if (name.length <= 80) return { t: name, cut: false };
+    return { t: name.slice(0, 80).replace(/\s+\S*$/, '').replace(/[,;\-+ ]+$/, ''), cut: true };
+  }
+  function row(k, v, unknown) {
+    return '<div><dt>' + T.esc(k) + '</dt><dd' + (unknown ? ' class="unknown"' : '') + '>' + T.esc(v) + '</dd></div>';
+  }
+  function step(state, text) {
+    var mark = state === 'ok' ? '✓' : state === 'wait' ? '…' : '✕';
+    var word = state === 'ok' ? 'Done' : state === 'wait' ? 'Waiting' : 'Missing';
+    return '<li class="st-' + state + '"><span class="mark" aria-hidden="true">' + mark + '</span><span><b>' + word + ':</b> ' + text + '</span></li>';
+  }
+  function openEbay() {
+    var h = T.byId(decodeURIComponent(location.hash.replace(/^#/, '')));
+    if (!h) return;
+    var title = ebayTitle(h.name);
+    var photos = h.photos || [];
+    var cond = h.condition || '';
+    document.getElementById('ebay-steps').innerHTML = [
+      step('ok', 'Draft built from this horn: title, price, description, item number.'),
+      step('ok', 'Title fits eBay’s 80-character limit' + (title.cut ? ' (shortened).' : '.')),
+      step(photos.length ? 'ok' : 'miss', photos.length ? photos.length + ' photo(s) ready.' : 'Photos. Charley’s photos need to be online first.'),
+      step(cond ? 'ok' : 'miss', cond ? 'Condition: ' + T.esc(cond) + '.' : 'Condition. Charley picks it (for example “Used – Excellent”). We never guess.'),
+      step('wait', 'Connection to the shop’s eBay account. Needs Charley’s one-time setup.'),
+      step('wait', 'Charley reviews the draft on eBay and presses Publish.')
+    ].join('');
+    document.getElementById('ebay-fields').innerHTML =
+      row('Title', title.t) +
+      row('Price', T.money(h.price) + ' · Buy It Now · 1 available') +
+      row('Brand', h.make) +
+      row('Condition', cond || 'Not chosen yet', !cond) +
+      row('Condition notes', h.description || 'None', !h.description) +
+      row('Photos', photos.length ? photos.length + ' photo(s)' : 'None yet', !photos.length) +
+      row('Shop item number', 'TTS-' + h.id);
+    document.getElementById('ebay-desc').innerHTML =
+      '<p><b>' + T.esc(h.name) + '</b></p>' +
+      (h.description ? '<p>' + T.esc(h.description) + '</p>' : '') +
+      '<p>Item #' + T.esc(h.item_no) + '</p>' +
+      '<p>Every horn is checked in person by The Trumpet Shop before it ships. Expedited shipping with full insurance.</p>';
+    ebayPanel.hidden = false;
+    ebayBtn.setAttribute('aria-expanded', 'true');
+    ebayPanel.scrollIntoView();
+  }
+  ebayBtn.addEventListener('click', function () { ebayPanel.hidden ? openEbay() : closeEbay(); });
 
   var form = document.getElementById('inquiry');
   var name = document.getElementById('f-name');
