@@ -3,10 +3,9 @@ backend:
   name: github
   repo: MultigrainIntl/trumpetshop-preview
   branch: main
-  # Username/password sign-in (Sveltia CMS Additions, Worker: trumpetshop-login.george-5b8.workers.dev)
-  # is paused until its GitHub connection step succeeds. To turn it back on, add:
-  #   auth_type: additions
-  #   base_url: https://trumpetshop-login.george-5b8.workers.dev
+  # Username/password sign-in via Sveltia CMS Additions on Cloudflare (Worker: trumpetshop-login).
+  auth_type: additions
+  base_url: https://trumpetshop-login.george-5b8.workers.dev
 
 # Photos are saved in the site's images/horns folder.
 media_folder: /images/horns
