@@ -7,6 +7,10 @@ backend:
   auth_type: additions
   base_url: https://trumpetshop-login.george-5b8.workers.dev
 
+# Link back to the public website from inside the staff page.
+site_url: https://multigrainintl.github.io/trumpetshop-preview/
+display_url: https://multigrainintl.github.io/trumpetshop-preview/
+
 # Photos are saved in the site's images/horns folder.
 media_folder: /images/horns
 public_folder: /images/horns
@@ -32,6 +36,7 @@ collections:
     format: json
     extension: json
     identifier_field: item_no
+    preview_path: 'horn.html#{{slug}}'
     slug: '{{item_no}}'
     summary: '{{name}} · ${{price}} · {{status}}'
     sortable_fields: [name, price, status, make]
