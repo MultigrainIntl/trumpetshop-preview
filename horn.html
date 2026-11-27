@@ -86,6 +86,7 @@
 
         <a class="btn" href="#ask" id="ask-btn">Ask about this horn</a>
         <p class="reach">Or call <a href="tel:+12018701456">(201) 870-1456</a> · <a id="h-mail" href="mailto:info@thetrumpetshop.com">info@TheTrumpetShop.com</a></p>
+        <a class="btn ghost" id="edit-link" href="admin/">Edit this horn (shop staff)</a>
         <button type="button" class="btn ghost" id="ebay-btn" aria-controls="ebay-panel" aria-expanded="false">Send to eBay (shop staff)</button>
 
         <section class="card" aria-labelledby="cond-title">
@@ -308,6 +309,14 @@
     ebayPanel.scrollIntoView();
   }
   ebayBtn.addEventListener('click', function () { ebayPanel.hidden ? openEbay() : closeEbay(); });
+
+  // Staff: open this horn on the staff page (Sveltia CMS entry address).
+  function setEditLink() {
+    var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (T.byId(id)) document.getElementById('edit-link').href = 'admin/#/collections/horns/entries/' + encodeURIComponent(id);
+  }
+  window.addEventListener('hashchange', setEditLink);
+  setEditLink();
 
   var form = document.getElementById('inquiry');
   var name = document.getElementById('f-name');

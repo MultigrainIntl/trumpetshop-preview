@@ -230,3 +230,5 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .thumbs.real img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
 .status.hold { color: var(--brass); }
 .status.sold { color: #9b2c1f; }
+
+.btn.ghost.staff-add { width: auto; }
