@@ -331,3 +331,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 @media (max-width: 820px) {
   .mc-player { float: none; width: 100%; max-width: 100%; margin: 0 0 20px; shape-outside: none; }
 }
+
+/* Home hero: rotating drawing, sketched onto the page (no box). */
+.hero-player { float: none; margin: 0 auto; shape-outside: none; max-width: 100%; }
+.hero .mc-player img { filter: grayscale(1) brightness(1.16) contrast(1.14); mix-blend-mode: multiply; }

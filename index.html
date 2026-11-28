@@ -43,7 +43,7 @@
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="inner">
-      <div id="hero-pic"><div class="slot" role="img" aria-label="Photo placeholder: main photo of a horn"><span>Charley's photo goes here · main shot, bell to the left</span></div></div>
+      <div id="hero-pic"><figure class="mc-player hero-player" id="hero-player"><a id="hero-link" class="mc-art" href="martin-committee.html" target="_blank" rel="noopener"><img id="hero-img" src="images/players/clifford-brown.jpg" alt="Drawing of a trumpet player"></a><figcaption><a id="hero-name" href="#" target="_blank" rel="noopener"></a> · illustration</figcaption></figure></div>
       <div>
         <p class="eyebrow">The Trumpet Shop</p>
         <h1 id="hero-title">By trumpet players, for trumpet players.</h1>
@@ -102,13 +102,12 @@
 
 <script src="horns.js"></script>
 <script src="site.js"></script>
+<script src="players.js"></script>
 <script>
 (function () {
   var T = window.TTS;
   var HOME = window.HOME || {};
-  if (HOME.hero_photo) {
-    document.getElementById('hero-pic').innerHTML = '<img class="hero-photo" src="' + T.esc(T.photoUrl(HOME.hero_photo)) + '" alt="' + T.esc(HOME.hero_alt || 'A trumpet from The Trumpet Shop') + '">';
-  }
+  window.showRandomPlayer({ fig: 'hero-player', img: 'hero-img', link: 'hero-link', name: 'hero-name', baseH: 400, maxH: 480 });
   var FEATURED = ['149-56755', '235-159701', '078-3563', '164-824745'];
   document.getElementById('featured-list').innerHTML =
     FEATURED.map(T.byId).filter(Boolean).map(T.card).join('');
