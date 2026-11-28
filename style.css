@@ -267,3 +267,22 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 }
 @media (max-width: 820px) { .mc-player img { aspect-ratio: auto; } }
 .mc-player figcaption { text-align: right; }
+
+/* Golden ratio: drawing column 1.618x the text column; drawing in a golden rectangle.
+   Paper is lifted to pure white, then multiplied onto the page, so it becomes exactly the page colour. */
+.mc-history-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); gap: 48px; }
+.mc-player img {
+  aspect-ratio: 1.618 / 1; height: auto; object-fit: cover; object-position: 78% 40%;
+  filter: grayscale(1) brightness(1.16) contrast(1.14);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: none; mask-image: none;
+}
+@media (max-width: 820px) {
+  .mc-history-grid { grid-template-columns: minmax(0, 1fr); }
+  .mc-player img { aspect-ratio: 1.618 / 1; object-position: 75% 40%; }
+}
+/* Frame tighter on the musician (the left of each drawing is empty paper). */
+.mc-player img { aspect-ratio: 1 / 1; object-position: 88% 50%; }
+@media (max-width: 820px) { .mc-player img { aspect-ratio: 1 / 1; object-position: 88% 50%; } }
+.mc-player img { object-position: 100% 50%; }
+@media (max-width: 820px) { .mc-player img { object-position: 100% 50%; } }
