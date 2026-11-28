@@ -55,7 +55,7 @@ if version:
         if fn.endswith(".html"):
             path = os.path.join(root, fn)
             html = open(path, encoding="utf-8").read()
-            for asset in ("style.css", "site.js", "horns.js"):
+            for asset in ("style.css", "theme.css", "site.js", "horns.js", "players.js"):
                 html = html.replace(f'"{asset}"', f'"{asset}?v={version}"')
             open(path, "w", encoding="utf-8").write(html)
     print(f"Stamped version {version} on page assets")

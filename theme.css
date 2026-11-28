@@ -1,0 +1,44 @@
+/* Theme preview: warm cream paper (matches the drawings), midnight jazz blue accent, brass for prices. */
+:root {
+  --paper: #f3e8d2; --white: #fbf6ec; --ink: #1c1a16; --ink-2: #4e4a42; --line: #dccfb4;
+  --lining: #14264a; --lining-ink: #f3e8d2; --brass: #8a6a1f; --available: #14264a; --sample: #ebdcbd;
+}
+.sample-bar { border-bottom-color: #d8c59c; }
+.site-head { border-bottom-color: var(--lining); }
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--lining); color: var(--lining); }
+.btn { background: var(--lining); border-color: var(--lining); color: var(--paper); }
+.btn:hover { background: #0c1830; border-color: #0c1830; }
+.btn.ghost { background: transparent; color: var(--lining); border-color: var(--lining); }
+.btn.ghost:hover { background: var(--lining); color: var(--paper); }
+.search button { background: var(--lining); border-color: var(--lining); }
+.section-head a, .reach a, .mc-sources a, figcaption a, .crumbs a, .hero p a, .foot a { color: var(--lining); }
+.eyebrow { color: var(--lining); }
+.status { color: var(--lining); }
+.slot { background: repeating-linear-gradient(135deg, #ece0c6 0 12px, #e6d9bd 12px 24px); border-color: #c9b994; }
+.slot span { background: var(--paper); border-color: var(--line); }
+.horn-photo, .main-photo { background: #efe4cc; }
+.mc-intro { background: #ecdfc2; border-color: #c7b07a; }
+/* Drawings keep their natural sepia ink; paper lifted then multiplied onto the cream page. */
+.mc-player img, .hero .mc-player img { filter: sepia(0.15) brightness(1.13) contrast(1.08); mix-blend-mode: multiply; }
+/* Brass accents: thin rules, small-capital labels, link hover. */
+.site-head { border-bottom: 2px solid var(--brass); }
+.section { border-top-color: rgba(138, 106, 31, 0.45); }
+.horn .row, .facts div, .pricing, .mc-sources, .motto { border-color: rgba(138, 106, 31, 0.45); }
+.eyebrow, .kicker { color: var(--brass); }
+.section-head a:hover, .reach a:hover, .mc-sources a:hover, figcaption a:hover, .crumbs a:hover, .hero p a:hover, .foot a:hover, .nav a:hover { color: var(--brass); }
+.nav a[aria-current="page"] { border-bottom-color: var(--brass); }
+/* Neutral pencil: paper lifted to pure white, multiplied onto the cream page = exactly the page colour; no yellow tint. */
+.mc-player img, .hero .mc-player img { filter: grayscale(1) brightness(1.16) contrast(1.14); mix-blend-mode: multiply; }
+
+/* Preview 2: crisp off-white paper, bold midnight-blue header, blue headings, brass shine. */
+:root { --paper: #f8f6f1; --white: #ffffff; --line: #ddd8cc; --sample: #eef1f7; }
+.sample-bar { background: #e9edf5; border-bottom-color: #c9d2e3; color: var(--lining); }
+.site-head { background: var(--lining); border-bottom: 3px solid var(--brass); }
+.site-head .wordmark b, .site-head .wordmark span, .site-head .nav a, .site-head .head-contact a { color: #f8f6f1; }
+.site-head .wordmark span { opacity: .8; }
+.site-head .nav a:hover, .site-head .nav a[aria-current="page"] { color: #d9b866; border-bottom-color: #d9b866; }
+.site-head .search input { border-color: #3a4c72; }
+.site-head .search button { background: var(--brass); border-color: var(--brass); color: #fff; }
+.page-title, .section-head h2, .hero h1, .mc-history h2 { color: var(--lining); }
+.slot { background: repeating-linear-gradient(135deg, #efece4 0 12px, #e8e4da 12px 24px); border-color: #bdb6a6; }
+.mc-intro { background: #eef1f7; border-color: #9fb0cf; }
