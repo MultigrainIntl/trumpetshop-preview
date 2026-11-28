@@ -35,6 +35,15 @@ if not horns:
 with open(os.path.join(root, "horns.js"), "w", encoding="utf-8") as f:
     f.write("/* Built by tools/build_site.py from horns/*.json. Do not edit by hand. */\n")
     f.write("window.HORNS = " + json.dumps(horns, ensure_ascii=False) + ";\n")
+    # Home page settings (main photo), edited from the staff page's "Home page" item.
+    home = {}
+    home_path = os.path.join(root, "home.json")
+    if os.path.exists(home_path):
+        try:
+            home = json.load(open(home_path, encoding="utf-8"))
+        except ValueError as e:
+            problems.append(f"home.json: not valid JSON ({e})")
+    f.write("window.HOME = " + json.dumps(home, ensure_ascii=False) + ";\n")
 
 print(f"{len(horns)} horns built into horns.js")
 

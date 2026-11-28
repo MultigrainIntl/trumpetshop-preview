@@ -77,3 +77,15 @@ collections:
         hint: First photo is the main one (full horn, bell to the left). Drag to reorder. Up to 24.
       - { name: source_page, label: Old site page, widget: hidden, required: false }
       - { name: archived, label: Old site date, widget: hidden, required: false }
+
+  - name: pages
+    label: Home page
+    description: The big photo at the top of the home page.
+    files:
+      - name: home
+        label: Home page photo
+        file: home.json
+        format: json
+        fields:
+          - { name: hero_photo, label: Main photo, widget: image, required: false, hint: 'Your best horn photo. Wide (landscape) works best: whole horn, side view, bell to the left.' }
+          - { name: hero_alt, label: What the photo shows, widget: string, required: false, hint: 'A few words for people who cannot see the photo, e.g. Bach Stradivarius 37, silver, about 1970.' }

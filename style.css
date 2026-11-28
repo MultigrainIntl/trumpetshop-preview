@@ -240,3 +240,5 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .mc-history p { margin: 0 0 14px; max-width: 64ch; }
 .mc-history h2 { margin-bottom: 18px; }
 .mc-sources { font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 20px; }
+
+.hero-photo { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #ecece7; border: 1px solid var(--line); display: block; }
