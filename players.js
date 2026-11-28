@@ -73,5 +73,7 @@ window.HERO_PLAYERS = [
     { name: "Clora Bryant", img: 'images/hero/clora-bryant-evening-gown.webp', box: [0.393, 0.029, 0.533, 0.889], wiki: 'https://en.wikipedia.org/wiki/Clora_Bryant', alt: "Drawing of Clora Bryant with a trumpet" },
     { name: "Clora Bryant", img: 'images/hero/clora-bryant-light-dress.webp', box: [0.482, 0.029, 0.38, 0.943], wiki: 'https://en.wikipedia.org/wiki/Clora_Bryant', alt: "Drawing of Clora Bryant with a trumpet" },
     { name: "Laura Jurd", img: 'images/hero/laura-jurd-seated.webp', box: [0.355, 0.09, 0.572, 0.83], wiki: 'https://en.wikipedia.org/wiki/Laura_Jurd', alt: "Drawing of Laura Jurd with a trumpet" },
-    { name: "Laura Jurd", img: 'images/hero/laura-jurd-standing.webp', box: [0.479, 0.039, 0.396, 0.939], wiki: 'https://en.wikipedia.org/wiki/Laura_Jurd', alt: "Drawing of Laura Jurd with a trumpet" }
+    { name: "Laura Jurd", img: 'images/hero/laura-jurd-standing.webp', box: [0.479, 0.039, 0.396, 0.939], wiki: 'https://en.wikipedia.org/wiki/Laura_Jurd', alt: "Drawing of Laura Jurd with a trumpet" },
+    { name: "Trombone Shorty", img: 'images/hero/trombone-shorty-two-horns.webp', box: [0.505, 0.033, 0.336, 0.936], wiki: 'https://en.wikipedia.org/wiki/Trombone_Shorty', alt: "Drawing of Trombone Shorty playing trumpet, a trombone in his other arm" },
+    { name: "Trombone Shorty", img: 'images/hero/trombone-shorty-profile.webp', box: [0.281, 0.057, 0.698, 0.895], wiki: 'https://en.wikipedia.org/wiki/Trombone_Shorty', alt: "Drawing of Trombone Shorty in profile with a trumpet" }
 ];
