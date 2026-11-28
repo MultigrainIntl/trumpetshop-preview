@@ -102,9 +102,6 @@
   // A different musician each time the page loads; each links to their Wikipedia page.
 
   window.showRandomPlayer({ fig: 'mc-player', img: 'player-img', link: 'player-link', name: 'player-name' });
-  document.getElementById('player-link').href = p.wiki;
-  var nm = document.getElementById('player-name');
-  nm.href = p.wiki; nm.textContent = p.name;
 
   var horns =T.H.filter(function (h) { return /committee/i.test(h.name) && h.status !== 'sold'; });
   horns.sort(function (a, b) { return a.name.localeCompare(b.name); });
