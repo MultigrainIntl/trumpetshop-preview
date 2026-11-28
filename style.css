@@ -242,3 +242,16 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .mc-sources { font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 20px; }
 
 .hero-photo { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #ecece7; border: 1px solid var(--line); display: block; }
+
+/* Martin Committee history: text with a rotating musician picture beside it */
+.mc-history-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 44px; align-items: start; }
+.mc-player { order: 2; margin: 0; }
+.mc-player a { display: block; }
+.mc-player img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 80% center; background: #f3ead9; border: 1px solid var(--line); display: block; }
+.mc-player figcaption { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
+@media (max-width: 820px) {
+  .mc-history-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .mc-player { order: 0; }
+  .mc-player img { aspect-ratio: 3 / 2; object-position: center; }
+}
+.mc-player figcaption a { display: inline; }
