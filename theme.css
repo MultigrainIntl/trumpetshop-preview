@@ -44,3 +44,5 @@
 .mc-intro { background: #eef1f7; border-color: #9fb0cf; }
 /* Drawings now carry the page colour in the files themselves (baked), so no blend effect: looks the same on every phone, tablet and computer. */
 .mc-player img, .hero .mc-player img { filter: none; mix-blend-mode: normal; }
+/* Text sits above the drawing's blank paper, so the wrap around the figure never hides words. */
+.mc-history p { position: relative; z-index: 1; }
