@@ -75,9 +75,8 @@ h2 { font-size: clamp(24px, 3.4vw, 30px); margin: 40px 0 10px; padding-top: 18px
 .ext { font-size: 15px; color: var(--ink-2); }
 .illus { margin: 0; }
 /* Sketches sit on the paper: multiply keeps the pen lines, a soft edge removes the hard box. */
-.illus img, .card-img { width: 100%; height: auto; display: block; mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%);
-          mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%); }
+/* Drawings have the page colour (#f8f6f1) built into the file, so they sit on the paper as-is. */
+.illus img, .card-img { width: 100%; height: auto; display: block; }
 .illus figcaption { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
 .record-note { background: var(--white); border: 1px solid var(--line); padding: 12px 14px; font-size: 15px; color: var(--ink-2); max-width: 860px; }
 
@@ -134,7 +133,9 @@ tbody tr:hover { background: #fbfaf6; }
 .explore .card-name { font-size: 24px; }
 .growing { margin: 14px 0 0; }
 .card.has-img a { padding-top: 6px; background: var(--paper); }
-.card-img { margin: 0 -8px 4px; width: calc(100% + 16px); max-width: none; }
+.card-img, .card-ph { margin: 0 -8px 4px; width: calc(100% + 16px); max-width: none; }
+.card-ph { aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center;
+  font: 500 clamp(28px, 6vw, 44px)/1 var(--display); color: var(--brass); letter-spacing: .04em; opacity: .55; }
 .nav-search { display: none; }
 
 /* Phones and small tablets: one compact header row of links, search lives on its own page */
