@@ -69,5 +69,9 @@ window.HERO_PLAYERS = [
     { name: "Roy Eldridge", img: 'images/hero/roy-eldridge.webp', box: [0.143, 0.061, 0.806, 0.867], wiki: 'https://en.wikipedia.org/wiki/Roy_Eldridge', alt: "Drawing of Roy Eldridge with a trumpet" },
     { name: "Wynton Marsalis", img: 'images/hero/wynton-marsalis-bell-close-up.webp', box: [0.499, 0.031, 0.401, 0.936], wiki: 'https://en.wikipedia.org/wiki/Wynton_Marsalis', alt: "Drawing of Wynton Marsalis with a trumpet" },
     { name: "Wynton Marsalis", img: 'images/hero/wynton-marsalis-performing.webp', box: [0.272, 0.021, 0.715, 0.961], wiki: 'https://en.wikipedia.org/wiki/Wynton_Marsalis', alt: "Drawing of Wynton Marsalis with a trumpet" },
-    { name: "Wynton Marsalis", img: 'images/hero/wynton-marsalis-seated.webp', box: [0.316, 0.031, 0.677, 0.951], wiki: 'https://en.wikipedia.org/wiki/Wynton_Marsalis', alt: "Drawing of Wynton Marsalis with a trumpet" }
+    { name: "Wynton Marsalis", img: 'images/hero/wynton-marsalis-seated.webp', box: [0.316, 0.031, 0.677, 0.951], wiki: 'https://en.wikipedia.org/wiki/Wynton_Marsalis', alt: "Drawing of Wynton Marsalis with a trumpet" },
+    { name: "Clora Bryant", img: 'images/hero/clora-bryant-evening-gown.webp', box: [0.393, 0.029, 0.533, 0.889], wiki: 'https://en.wikipedia.org/wiki/Clora_Bryant', alt: "Drawing of Clora Bryant with a trumpet" },
+    { name: "Clora Bryant", img: 'images/hero/clora-bryant-light-dress.webp', box: [0.482, 0.029, 0.38, 0.943], wiki: 'https://en.wikipedia.org/wiki/Clora_Bryant', alt: "Drawing of Clora Bryant with a trumpet" },
+    { name: "Laura Jurd", img: 'images/hero/laura-jurd-seated.webp', box: [0.355, 0.09, 0.572, 0.83], wiki: 'https://en.wikipedia.org/wiki/Laura_Jurd', alt: "Drawing of Laura Jurd with a trumpet" },
+    { name: "Laura Jurd", img: 'images/hero/laura-jurd-standing.webp', box: [0.479, 0.039, 0.396, 0.939], wiki: 'https://en.wikipedia.org/wiki/Laura_Jurd', alt: "Drawing of Laura Jurd with a trumpet" }
 ];
