@@ -57,22 +57,20 @@
   </section>
 
   <section class="section mc-history" aria-labelledby="hist-title">
-    <div class="inner mc-history-grid">
-      <figure class="mc-player">
-        <a id="player-link" href="https://en.wikipedia.org/wiki/Lee_Morgan" target="_blank" rel="noopener">
+    <div class="inner mc-flow">
+      <h2 id="hist-title" class="page-title">The horn of jazz</h2>
+      <figure class="mc-player" id="mc-player">
+        <a id="player-link" class="mc-art" href="https://en.wikipedia.org/wiki/Lee_Morgan" target="_blank" rel="noopener">
           <img id="player-img" src="images/players/lee-morgan.jpg" alt="Drawing of Lee Morgan holding his trumpet">
         </a>
         <figcaption><a id="player-name" href="https://en.wikipedia.org/wiki/Lee_Morgan" target="_blank" rel="noopener">Lee Morgan</a> · illustration</figcaption>
       </figure>
-      <div class="mc-history-inner">
-      <h2 id="hist-title" class="page-title">The horn of jazz</h2>
       <p>The Committee trumpet was made by the Martin Band Instrument Company of Elkhart, Indiana, and first appeared in the late 1930s. It was designed by Renold Schilke, later famous for his own trumpets.</p>
       <p>Its name comes from the "committee" of leading players and teachers who tried the prototypes and gave their opinions. Schilke himself liked to say the horn was really designed by "a committee of one."</p>
       <p>Martin announced the Committee in a Down Beat advertisement in December 1940, naming players such as Rafael Méndez and Bunny Berigan on its committee. Players have described its sound ever since as warm, dark and smoky.</p>
       <p>From the 1940s into the 1960s, the Committee became one of the defining trumpets of modern jazz. Miles Davis played Committees throughout his career. Dizzy Gillespie, Chet Baker, Clifford Brown, Lee Morgan, Clark Terry and Art Farmer played them too, and so did Maynard Ferguson. Today, Chris Botti plays a vintage Committee.</p>
       <p>Horns made from the 1940s to the early 1960s are the ones players prize most today. The Martin name eventually passed through several owners, and the original Committee went out of production in the early 1970s, which is part of why good examples are sought after.</p>
       <p class="mc-sources">Sources: <a href="https://en.wikipedia.org/wiki/Martin_Band_Instrument_Company" target="_blank" rel="noopener">Wikipedia, Martin Band Instrument Company</a> · <a href="https://www.mim.be/en/collection-piece/b-flat-trumpet" target="_blank" rel="noopener">Musical Instruments Museum, Brussels</a> · <a href="https://www.everythingtrumpet.com/gearhead/Martin_Committee.html" target="_blank" rel="noopener">Everything Trumpet</a></p>
-      </div>
     </div>
   </section>
 </main>
@@ -102,19 +100,33 @@
 
   // A different musician each time the page loads; each links to their Wikipedia page.
   var PLAYERS = [
-    { name: 'Lee Morgan', img: 'images/players/lee-morgan.jpg', wiki: 'https://en.wikipedia.org/wiki/Lee_Morgan', alt: 'Drawing of Lee Morgan holding his trumpet' },
-    { name: 'Chet Baker', img: 'images/players/chet-baker.jpg', wiki: 'https://en.wikipedia.org/wiki/Chet_Baker', alt: 'Drawing of Chet Baker in a hat, holding his trumpet' },
-    { name: 'Clifford Brown', img: 'images/players/clifford-brown.jpg', wiki: 'https://en.wikipedia.org/wiki/Clifford_Brown', alt: 'Drawing of Clifford Brown playing the trumpet' },
-    { name: 'Dizzy Gillespie', img: 'images/players/dizzy-gillespie.jpg', wiki: 'https://en.wikipedia.org/wiki/Dizzy_Gillespie', alt: 'Drawing of Dizzy Gillespie resting his face in his hands' },
-    { name: 'Miles Davis', img: 'images/players/miles-davis-1.jpg', wiki: 'https://en.wikipedia.org/wiki/Miles_Davis', alt: 'Drawing of Miles Davis holding his trumpet' },
-    { name: 'Miles Davis', img: 'images/players/miles-davis-2.jpg', wiki: 'https://en.wikipedia.org/wiki/Miles_Davis', alt: 'Drawing of Miles Davis seated on a folding chair' },
-    { name: 'Chris Botti', img: 'images/players/chris-botti.jpg', wiki: 'https://en.wikipedia.org/wiki/Chris_Botti', alt: 'Drawing of Chris Botti holding his trumpet' },
-    { name: 'Freddie Hubbard', img: 'images/players/freddie-hubbard.jpg', wiki: 'https://en.wikipedia.org/wiki/Freddie_Hubbard', alt: 'Drawing of Freddie Hubbard playing the trumpet' },
-    { name: 'Roy Eldridge', img: 'images/players/roy-eldridge.webp', wiki: 'https://en.wikipedia.org/wiki/Roy_Eldridge', alt: 'Drawing of Roy Eldridge in a beret, playing the trumpet' }
+    { name: 'Lee Morgan', img: 'images/players/lee-morgan.jpg', box: [0.328, 0.041, 0.613, 0.885], wiki: 'https://en.wikipedia.org/wiki/Lee_Morgan', alt: 'Drawing of Lee Morgan holding his trumpet' },
+    { name: 'Chet Baker', img: 'images/players/chet-baker.jpg', box: [0.276, 0.07, 0.66, 0.881], wiki: 'https://en.wikipedia.org/wiki/Chet_Baker', alt: 'Drawing of Chet Baker in a hat, holding his trumpet' },
+    { name: 'Clifford Brown', img: 'images/players/clifford-brown.jpg', box: [0.368, 0.07, 0.586, 0.869], wiki: 'https://en.wikipedia.org/wiki/Clifford_Brown', alt: 'Drawing of Clifford Brown playing the trumpet' },
+    { name: 'Dizzy Gillespie', img: 'images/players/dizzy-gillespie.jpg', box: [0.361, 0.072, 0.57, 0.842], wiki: 'https://en.wikipedia.org/wiki/Dizzy_Gillespie', alt: 'Drawing of Dizzy Gillespie resting his face in his hands' },
+    { name: 'Miles Davis', img: 'images/players/miles-davis-1.jpg', box: [0.341, 0.072, 0.603, 0.865], wiki: 'https://en.wikipedia.org/wiki/Miles_Davis', alt: 'Drawing of Miles Davis holding his trumpet' },
+    { name: 'Miles Davis', img: 'images/players/miles-davis-2.jpg', box: [0.397, 0.078, 0.54, 0.848], wiki: 'https://en.wikipedia.org/wiki/Miles_Davis', alt: 'Drawing of Miles Davis seated on a folding chair' },
+    { name: 'Chris Botti', img: 'images/players/chris-botti.jpg', box: [0.478, 0.053, 0.473, 0.859], wiki: 'https://en.wikipedia.org/wiki/Chris_Botti', alt: 'Drawing of Chris Botti holding his trumpet' },
+    { name: 'Freddie Hubbard', img: 'images/players/freddie-hubbard.jpg', box: [0.341, 0.063, 0.596, 0.867], wiki: 'https://en.wikipedia.org/wiki/Freddie_Hubbard', alt: 'Drawing of Freddie Hubbard playing the trumpet' },
+    { name: 'Roy Eldridge', img: 'images/players/roy-eldridge.webp', box: [0.143, 0.061, 0.803, 0.869], wiki: 'https://en.wikipedia.org/wiki/Roy_Eldridge', alt: 'Drawing of Roy Eldridge in a beret, playing the trumpet' },
+    { name: 'Bunny Berigan', img: 'images/players/bunny-berigan.webp', box: [0.327, 0.037, 0.635, 0.914], wiki: 'https://en.wikipedia.org/wiki/Bunny_Berigan', alt: 'Drawing of Bunny Berigan playing the trumpet' },
+    { name: 'Rafael Méndez', img: 'images/players/rafael-mendez.webp', box: [0.41, 0.033, 0.549, 0.951], wiki: 'https://en.wikipedia.org/wiki/Rafael_M%C3%A9ndez', alt: 'Drawing of Rafael Méndez holding his trumpet' }
   ];
   var p = PLAYERS[Math.floor(Math.random() * PLAYERS.length)];
   var img = document.getElementById('player-img');
   img.src = p.img; img.alt = p.alt;
+  // Show only the pencil work (plus a margin of blank paper), at the same visual size as Roy Eldridge's drawing.
+  var b = p.box || [0, 0, 1, 1], pad = 0.03;
+  var bx = Math.max(0, b[0] - pad), by = Math.max(0, b[1] - pad);
+  var bw = Math.min(1 - bx, b[2] + 2 * pad), bh = Math.min(1 - by, b[3] + 2 * pad);
+  var ratio = (bw * 1536) / (bh * 1024);
+  var targetH = Math.min(560, 430 * Math.sqrt((0.803 * 0.869) / (b[2] * b[3])));
+  var fig = document.getElementById('mc-player');
+  fig.style.setProperty('--w', Math.round(targetH * ratio) + 'px');
+  fig.style.setProperty('--ar', ratio.toFixed(4));
+  img.style.width = (100 / bw).toFixed(3) + '%';
+  img.style.left = (-bx / bw * 100).toFixed(3) + '%';
+  img.style.top = (-by / bh * 100).toFixed(3) + '%';
   document.getElementById('player-link').href = p.wiki;
   var nm = document.getElementById('player-name');
   nm.href = p.wiki; nm.textContent = p.name;
