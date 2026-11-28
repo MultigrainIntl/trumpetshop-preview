@@ -286,3 +286,17 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 @media (max-width: 820px) { .mc-player img { aspect-ratio: 1 / 1; object-position: 88% 50%; } }
 .mc-player img { object-position: 100% 50%; }
 @media (max-width: 820px) { .mc-player img { object-position: 100% 50%; } }
+
+/* Drawings sketched onto the page: text 1.618 : drawing 1, every edge fades softly into the page (no frame). */
+.mc-history-grid { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.mc-player img {
+  aspect-ratio: 1 / 1; object-fit: cover; object-position: 100% 50%;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+}
+@media (max-width: 820px) {
+  .mc-history-grid { grid-template-columns: minmax(0, 1fr); }
+  .mc-player { max-width: 420px; margin: 0 auto; }
+  .mc-player img { aspect-ratio: 1 / 1; object-position: 100% 50%; }
+}
+.mc-player img { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 52% 48%, #000 50%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 52% 48%, #000 50%, transparent 100%); }
