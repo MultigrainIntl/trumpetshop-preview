@@ -108,7 +108,7 @@
 (function () {
   var T = window.TTS;
   var HOME = window.HOME || {};
-  window.showRandomPlayer({ fig: 'hero-player', img: 'hero-img', link: 'hero-link', name: 'hero-name', baseH: 400, maxH: 480 });
+  window.showRandomPlayer({ list: window.HERO_PLAYERS, fig: 'hero-player', img: 'hero-img', link: 'hero-link', name: 'hero-name', baseH: 400, maxH: 480 });
   var FEATURED = ['149-56755', '235-159701', '078-3563', '164-824745'];
   document.getElementById('featured-list').innerHTML =
     FEATURED.map(T.byId).filter(Boolean).map(T.card).join('');
