@@ -42,3 +42,5 @@
 .page-title, .section-head h2, .hero h1, .mc-history h2 { color: var(--lining); }
 .slot { background: repeating-linear-gradient(135deg, #efece4 0 12px, #e8e4da 12px 24px); border-color: #bdb6a6; }
 .mc-intro { background: #eef1f7; border-color: #9fb0cf; }
+/* Drawings now carry the page colour in the files themselves (baked), so no blend effect: looks the same on every phone, tablet and computer. */
+.mc-player img, .hero .mc-player img { filter: none; mix-blend-mode: normal; }
