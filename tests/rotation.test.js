@@ -128,5 +128,22 @@ test('without pausing, the drawing changes every 8 seconds', () => {
   for (let i = 1; i < seen.length; i++) assert.notStrictEqual(seen[i], seen[i - 1]);
 });
 
+// ---- 3. drawings of any size
+test('a drawing without a size behaves exactly like one recorded as 1536 x 1024', () => {
+  for (const p of [...W.PLAYERS, ...W.HERO_PLAYERS]) {
+    assert.deepStrictEqual(W.playerSize(p, {}), W.playerSize(Object.assign({}, p, { size: [1536, 1024] }), {}));
+  }
+});
+test('the same drawing on a different-size canvas is placed the same (portrait 1200 x 1700)', () => {
+  const orig = W.HERO_PLAYERS.find(p => p.img.includes('roy-eldridge'));
+  // Put the original drawing area onto a 1200 x 1700 canvas, scaled by 0.75 and offset, then express it as fractions.
+  const b = orig.box, scale = 0.75, ox = 60, oy = 700;
+  const px = [b[0] * 1536 * scale + ox, b[1] * 1024 * scale + oy, b[2] * 1536 * scale, b[3] * 1024 * scale];
+  const moved = { name: orig.name, img: 'x', size: [1200, 1700], box: [px[0] / 1200, px[1] / 1700, px[2] / 1200, px[3] / 1700] };
+  const r0 = W.playerSize(Object.assign({}, orig, { box: b }), {}), r1 = W.playerSize(moved, {});
+  // Same shape of drawing area (padding differs slightly because it is a fraction of each canvas).
+  assert.ok(Math.abs(r0.ratio - r1.ratio) / r0.ratio < 0.08, `ratios ${r0.ratio} vs ${r1.ratio}`);
+});
+
 console.log(failures ? `\n${failures} test(s) failed` : '\nall tests passed');
 process.exit(failures ? 1 : 0);

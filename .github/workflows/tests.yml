@@ -18,3 +18,5 @@ jobs:
           node-version: "22"
       - name: Rotation order and pause behaviour
         run: node tests/rotation.test.js
+      - name: Drawing lists match the image files (any size)
+        run: python3 -I tools/drawings.py check
