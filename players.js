@@ -190,7 +190,7 @@ window.rotateHero = function (opts) {
 
 /* Encyclopedia page for each musician in HERO_PLAYERS: encyclopedia/musicians/<slug>.html */
 window.ENC_MUSICIANS = {
-  "Adolph Herseth": "adolph-herseth", "Alison Balsom": "alison-balsom", "Arturo Sandoval": "arturo-sandoval",
+  "Adolph Herseth": "adolph-herseth", "Alison Balsom": "alison-balsom", "Allen Vizzutti": "allen-vizzutti", "Arturo Sandoval": "arturo-sandoval",
   "Bunny Berigan": "bunny-berigan", "Chet Baker": "chet-baker", "Chris Botti": "chris-botti",
   "Chuck Mangione": "chuck-mangione", "Clifford Brown": "clifford-brown", "Clora Bryant": "clora-bryant",
   "Dizzy Gillespie": "dizzy-gillespie", "Doc Severinsen": "doc-severinsen", "Duško Gojković": "dusko-gojkovic", "Freddie Hubbard": "freddie-hubbard",
@@ -239,5 +239,7 @@ window.HERO_PLAYERS = [
     { name: "Chuck Mangione", img: 'images/hero/chuck-mangione-laughing.webp', box: [0.393, 0.018, 0.574, 0.963], wiki: 'https://en.wikipedia.org/wiki/Chuck_Mangione', alt: "Drawing of Chuck Mangione in his hat, laughing and hugging his flugelhorn" },
     { name: "Chuck Mangione", img: 'images/hero/chuck-mangione-dancing.webp', box: [0.453, 0.021, 0.466, 0.957], wiki: 'https://en.wikipedia.org/wiki/Chuck_Mangione', alt: "Drawing of Chuck Mangione in his hat, dancing with his flugelhorn" },
     { name: "Adolph Herseth", img: 'images/hero/adolph-herseth.webp', box: [0.361, 0.035, 0.616, 0.918], wiki: 'https://en.wikipedia.org/wiki/Adolph_Herseth', alt: "Drawing of Adolph Herseth in white tie, holding his trumpet" },
-    { name: "Duško Gojković", img: 'images/hero/dusko-gojkovic-flugelhorn.webp', size: [1536, 1024], box: [0.227, 0.016, 0.75, 0.953], wiki: '', alt: "Drawing of Duško Gojković playing the flugelhorn" }
+    { name: "Duško Gojković", img: 'images/hero/dusko-gojkovic-flugelhorn.webp', size: [1536, 1024], box: [0.227, 0.016, 0.75, 0.953], wiki: '', alt: "Drawing of Duško Gojković playing the flugelhorn" },
+    { name: "Allen Vizzutti", img: 'images/hero/allen-vizzutti-holding.webp', size: [1536, 1024], box: [0.464, 0.031, 0.469, 0.941], wiki: '', alt: "Drawing of Allen Vizzutti holding his trumpet" },
+    { name: "Allen Vizzutti", img: 'images/hero/allen-vizzutti-playing.webp', size: [1536, 1024], box: [0.242, 0.113, 0.734, 0.844], wiki: '', alt: "Drawing of Allen Vizzutti playing the trumpet" }
 ];
