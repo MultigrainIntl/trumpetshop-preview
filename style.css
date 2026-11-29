@@ -335,3 +335,12 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 /* Home hero: rotating drawing, sketched onto the page (no box). */
 .hero-player { float: none; margin: 0 auto; shape-outside: none; max-width: 100%; }
 .hero .mc-player img { filter: grayscale(1) brightness(1.16) contrast(1.14); mix-blend-mode: multiply; }
+
+/* Home hero rotation: soft fade between drawings; drawing sits on the bottom of its reserved space. */
+#hero-pic { display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-player .mc-art, .hero-player figcaption { transition: opacity 0.6s ease; }
+.hero-player.is-fading .mc-art, .hero-player.is-fading figcaption { opacity: 0; }
+.hero-pause { font: inherit; font-size: 13px; color: var(--ink-2); background: none; border: 1px solid var(--line); border-radius: 3px; padding: 1px 8px; margin-left: 6px; cursor: pointer; }
+.hero-pause:hover, .hero-pause:focus-visible { color: var(--lining); border-color: var(--lining); }
+/* Phones: size each drawing as on desktop (capped to the screen width) so every drawing gets the same reserved space. */
+@media (max-width: 820px) { .hero .hero-player { width: var(--w, 100%); max-width: 100%; margin: 0 auto; } }

@@ -19,24 +19,128 @@ window.PLAYERS = [
   ];
 
 /* Show one random drawing inside a figure: only the pencil work, sized evenly, paper blended into the page. */
-window.showRandomPlayer = function (opts) {
-  var P = opts.list || window.PLAYERS, p = P[Math.floor(Math.random() * P.length)];
-  var img = document.getElementById(opts.img), link = document.getElementById(opts.link);
-  var fig = document.getElementById(opts.fig), name = opts.name ? document.getElementById(opts.name) : null;
-  img.src = p.img; img.alt = p.alt;
-  if (p.wiki) link.href = p.wiki; else link.removeAttribute('href');
-  if (name) { name.textContent = p.name; if (p.wiki) name.href = p.wiki; else name.removeAttribute('href'); }
+window.playerSize = function (p, opts) {
   var b = p.box || [0, 0, 1, 1], pad = 0.03;
   var bx = Math.max(0, b[0] - pad), by = Math.max(0, b[1] - pad);
   var bw = Math.min(1 - bx, b[2] + 2 * pad), bh = Math.min(1 - by, b[3] + 2 * pad);
-  var ratio = (bw * 1536) / (bh * 1024);
-  var targetH = Math.min(opts.maxH || 560, (opts.baseH || 430) * Math.sqrt((0.803 * 0.869) / (b[2] * b[3])));
-  fig.style.setProperty('--w', Math.round(targetH * ratio) + 'px');
-  fig.style.setProperty('--ar', ratio.toFixed(4));
-  img.style.width = (100 / bw).toFixed(3) + '%';
-  img.style.left = (-bx / bw * 100).toFixed(3) + '%';
-  img.style.top = (-by / bh * 100).toFixed(3) + '%';
+  return { bx: bx, by: by, bw: bw, bh: bh, ratio: (bw * 1536) / (bh * 1024),
+           targetH: opts.equalH || Math.min(opts.maxH || 560, (opts.baseH || 430) * Math.sqrt((0.803 * 0.869) / (b[2] * b[3]))) };
+};
+
+/* Show one given drawing. Links are set only when link/name ids are passed. */
+window.showPlayer = function (p, opts) {
+  var img = document.getElementById(opts.img), fig = document.getElementById(opts.fig);
+  var link = opts.link ? document.getElementById(opts.link) : null, name = opts.name ? document.getElementById(opts.name) : null;
+  img.src = p.img; img.alt = p.alt;
+  if (link) { if (p.wiki) link.href = p.wiki; else link.removeAttribute('href'); }
+  if (name) { name.textContent = p.name; if (p.wiki) name.href = p.wiki; else name.removeAttribute('href'); }
+  var s = window.playerSize(p, opts);
+  fig.style.setProperty('--w', Math.round(s.targetH * s.ratio) + 'px');
+  fig.style.setProperty('--ar', s.ratio.toFixed(4));
+  img.style.width = (100 / s.bw).toFixed(3) + '%';
+  img.style.left = (-s.bx / s.bw * 100).toFixed(3) + '%';
+  img.style.top = (-s.by / s.bh * 100).toFixed(3) + '%';
   return p;
+};
+
+window.showRandomPlayer = function (opts) {
+  var P = opts.list || window.PLAYERS;
+  return window.showPlayer(P[Math.floor(Math.random() * P.length)], opts);
+};
+
+/* Home hero: start on a random drawing, then fade to the next every few seconds.
+   Names link to our encyclopedia pages. Pauses on hover, keyboard focus, the Pause button, or a hidden tab;
+   stays still for visitors who ask their device for reduced motion. Space is reserved for the tallest drawing
+   so the page below never jumps. */
+window.rotateHero = function (opts) {
+  var $ = function (id) { return document.getElementById(id); };
+  var P = opts.list, enc = opts.enc || {}, every = opts.every || 8000, fadeMs = 600;
+  var fig = $(opts.fig), box = $(opts.box), art = $(opts.link), names = $(opts.names), btn = $(opts.pause);
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var order = P.map(function (_, i) { return i; });
+  for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+  var at = 0, timer = null, hovered = false, focused = false, stopped = false;
+
+  function page(n) { return enc[n] ? opts.base + enc[n] + '.html' : null; }
+  function show(p) {
+    window.showPlayer(p, opts);
+    var people = p.name.split(' and '), first = page(people[0]);
+    if (first) art.href = first; else art.removeAttribute('href');
+    art.setAttribute('aria-label', 'About ' + p.name);
+    names.textContent = '';
+    people.forEach(function (n, k) {
+      if (k) names.appendChild(document.createTextNode(' and '));
+      var a = document.createElement(page(n) ? 'a' : 'span');
+      a.textContent = n; if (page(n)) a.href = page(n);
+      names.appendChild(a);
+    });
+  }
+  function reserve() {
+    // Lay out every drawing with its own caption once, keep the tallest, then show the current one again.
+    // Phones: every drawing the same height (no tall gap above short drawings).
+    opts.equalH = window.innerWidth <= 820 ? (opts.phoneH || 360) : null;
+    var max = 0;
+    box.style.minHeight = '';
+    P.forEach(function (p) { show(p); max = Math.max(max, fig.offsetHeight); });
+    show(P[order[at]]);
+    box.style.minHeight = Math.ceil(max) + 'px';
+  }
+  function nextIndex() {
+    var cur = P[order[at]].name;
+    for (var step = 1; step < order.length; step++) {
+      var k = (at + step) % order.length;
+      if (P[order[k]].name !== cur) return k;
+    }
+    return (at + 1) % order.length;
+  }
+  function paused() { return hovered || focused || stopped || document.hidden; }
+  function schedule() { clearTimeout(timer); if (!still) timer = setTimeout(advance, every); }
+  function advance() {
+    if (paused()) return schedule();
+    var k = nextIndex(), pre = new Image();
+    pre.onload = pre.onerror = function () {
+      if (paused()) return schedule();
+      fig.classList.add('is-fading');
+      setTimeout(function () {
+        at = k; show(P[order[at]]);
+        fig.classList.remove('is-fading');
+        schedule();
+      }, fadeMs);
+    };
+    pre.src = P[order[k]].img;
+  }
+
+  show(P[order[at]]);
+  reserve();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+  var resizing = null;
+  window.addEventListener('resize', function () { clearTimeout(resizing); resizing = setTimeout(reserve, 150); });
+  if (still || P.length < 2) { if (btn) btn.hidden = true; return; }
+  fig.addEventListener('mouseenter', function () { hovered = true; });
+  fig.addEventListener('mouseleave', function () { hovered = false; });
+  fig.addEventListener('focusin', function () { focused = true; });
+  fig.addEventListener('focusout', function () { focused = false; });
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      stopped = !stopped;
+      btn.textContent = stopped ? 'Play' : 'Pause';
+      btn.setAttribute('aria-label', stopped ? 'Play the rotating drawings' : 'Pause the rotating drawings');
+    });
+  }
+  schedule();
+};
+
+/* Encyclopedia page for each musician in HERO_PLAYERS: encyclopedia/musicians/<slug>.html */
+window.ENC_MUSICIANS = {
+  "Adolph Herseth": "adolph-herseth", "Alison Balsom": "alison-balsom", "Arturo Sandoval": "arturo-sandoval",
+  "Bunny Berigan": "bunny-berigan", "Chet Baker": "chet-baker", "Chris Botti": "chris-botti",
+  "Chuck Mangione": "chuck-mangione", "Clifford Brown": "clifford-brown", "Clora Bryant": "clora-bryant",
+  "Dizzy Gillespie": "dizzy-gillespie", "Doc Severinsen": "doc-severinsen", "Freddie Hubbard": "freddie-hubbard",
+  "Gabriel Mervine": "gabriel-mervine", "Laura Jurd": "laura-jurd", "Lee Morgan": "lee-morgan",
+  "Louis Armstrong": "louis-armstrong", "Maynard Ferguson": "maynard-ferguson", "Miles Davis": "miles-davis",
+  "Rafael Méndez": "rafael-mendez", "Roy Eldridge": "roy-eldridge", "Trombone Shorty": "trombone-shorty",
+  "Wynton Marsalis": "wynton-marsalis"
 };
 
 window.HERO_PLAYERS = [
