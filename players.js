@@ -15,8 +15,9 @@ window.PLAYERS = [
     { name: 'Maynard Ferguson', img: 'images/players/maynard-ferguson-2.webp', box: [0.535, 0.055, 0.315, 0.889], wiki: 'https://en.wikipedia.org/wiki/Maynard_Ferguson', alt: 'Drawing of Maynard Ferguson playing the trumpet, leaning back' },
     { name: 'Dizzy Gillespie', img: 'images/players/dizzy-gillespie-2.webp', box: [0.563, 0.023, 0.241, 0.949], wiki: 'https://en.wikipedia.org/wiki/Dizzy_Gillespie', alt: 'Drawing of Dizzy Gillespie in a beret, standing with his trumpet' },
     { name: 'Clifford Brown', img: 'images/players/clifford-brown-2.webp', box: [0.346, 0.047, 0.621, 0.914], wiki: 'https://en.wikipedia.org/wiki/Clifford_Brown', alt: 'Drawing of Clifford Brown playing the trumpet, eyes closed' },
-    { name: 'Lee Morgan', img: 'images/players/lee-morgan-2.webp', box: [0.327, 0.029, 0.62, 0.885], wiki: 'https://en.wikipedia.org/wiki/Lee_Morgan', alt: 'Drawing of Lee Morgan looking over his shoulder' }
-  ];
+    { name: 'Lee Morgan', img: 'images/players/lee-morgan-2.webp', box: [0.327, 0.029, 0.62, 0.885], wiki: 'https://en.wikipedia.org/wiki/Lee_Morgan', alt: 'Drawing of Lee Morgan looking over his shoulder' },
+    { name: "Duško Gojković", img: 'images/players/dusko-gojkovic.webp', size: [1536, 1024], box: [0.419, 0.031, 0.544, 0.91], wiki: '', alt: "Drawing of Duško Gojković holding his trumpet" }
+];
 
 /* Size of one drawing. p.size = [width, height] of the image file in pixels (any size works; drawings without it
    are the original 1536 x 1024). p.box = [x, y, w, h], the part of the image holding the drawing, as fractions of
@@ -192,7 +193,7 @@ window.ENC_MUSICIANS = {
   "Adolph Herseth": "adolph-herseth", "Alison Balsom": "alison-balsom", "Arturo Sandoval": "arturo-sandoval",
   "Bunny Berigan": "bunny-berigan", "Chet Baker": "chet-baker", "Chris Botti": "chris-botti",
   "Chuck Mangione": "chuck-mangione", "Clifford Brown": "clifford-brown", "Clora Bryant": "clora-bryant",
-  "Dizzy Gillespie": "dizzy-gillespie", "Doc Severinsen": "doc-severinsen", "Freddie Hubbard": "freddie-hubbard",
+  "Dizzy Gillespie": "dizzy-gillespie", "Doc Severinsen": "doc-severinsen", "Duško Gojković": "dusko-gojkovic", "Freddie Hubbard": "freddie-hubbard",
   "Gabriel Mervine": "gabriel-mervine", "Laura Jurd": "laura-jurd", "Lee Morgan": "lee-morgan",
   "Louis Armstrong": "louis-armstrong", "Maynard Ferguson": "maynard-ferguson", "Miles Davis": "miles-davis",
   "Rafael Méndez": "rafael-mendez", "Roy Eldridge": "roy-eldridge", "Trombone Shorty": "trombone-shorty",
