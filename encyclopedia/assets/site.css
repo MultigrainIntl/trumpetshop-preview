@@ -81,6 +81,13 @@ h2 { font-size: clamp(24px, 3.4vw, 30px); margin: 40px 0 10px; padding-top: 18px
 .record-note { background: var(--white); border: 1px solid var(--line); padding: 12px 14px; font-size: 15px; color: var(--ink-2); max-width: 860px; }
 .summary { max-width: 760px; margin: 4px 0 18px; }
 .summary p { font-size: 18px; line-height: 1.6; margin: 0; }
+/* About the artist: the musician's story, near the top of the page. */
+.about-artist { max-width: 760px; margin: 8px 0 26px; }
+.about-artist p { font-size: 18px; line-height: 1.65; margin: 0 0 14px; }
+/* Research notes: kept in full, closed by default, at the bottom of the page. */
+.research-notes { max-width: 860px; margin: 28px 0 8px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 14px; color: var(--ink-2); }
+.research-notes summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+.research-notes p { margin: 10px 0 0; line-height: 1.55; overflow-wrap: anywhere; }
 
 /* Claims */
 .claim { background: var(--white); border: 1px solid var(--line); border-left: 3px solid var(--lining); padding: 14px 16px; margin: 0 0 12px; max-width: 900px; }
