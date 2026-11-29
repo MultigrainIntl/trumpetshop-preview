@@ -351,3 +351,6 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .about-lead { font: 400 clamp(19px, 2.2vw, 23px)/1.55 var(--display); color: var(--ink); }
 .about-sub { margin-top: 32px; }
 .about-open h1, .about-prose h2 { margin-bottom: 18px; }
+/* About page: the caption always has room for two lines (the longest caption, two names plus Pause/Play, wraps on
+   phones), so changing drawings never moves the text below. */
+#about-player figcaption { min-height: 48px; box-sizing: border-box; }
