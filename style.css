@@ -359,3 +359,14 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .hero .inner { align-items: center; }
 #hero-pic { justify-content: center; }
 .hero-player figcaption { min-height: 48px; box-sizing: border-box; }
+/* Drawings whose pencil runs off the edge of the paper (e.g. Arturo Sandoval, upright trumpet: strokes touch the top
+   of the file) ended in a hard straight line. Every drawing's own outer edge now fades softly into the page; drawings
+   with blank paper at the edge look exactly as before. */
+.mc-art img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-composite: intersect;
+}
+/* The rule above the motto stops beside the drawing instead of running underneath it. */
+.mc-flow .motto { display: flow-root; }
