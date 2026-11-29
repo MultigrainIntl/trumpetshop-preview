@@ -160,5 +160,3 @@ tbody tr:hover { background: #fbfaf6; }
   .card-name { font-size: 18px; }
   .card-meta { font-size: 13px; }
 }
-.listen-btn { font: inherit; padding: 10px 16px; border: 1px solid var(--line); background: var(--white); border-radius: 4px; }
-.listen-btn[disabled] { color: var(--ink-2); cursor: not-allowed; }
