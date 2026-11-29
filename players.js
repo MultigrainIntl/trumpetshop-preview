@@ -23,11 +23,13 @@ window.PLAYERS = [
    the image (measured by tools/drawings.py). */
 window.playerSize = function (p, opts) {
   var iw = (p.size && p.size[0]) || 1536, ih = (p.size && p.size[1]) || 1024;
-  // A clear margin of paper round every drawing inside its frame: 7% of the drawing's own width and height on each side,
-  // so the margin is the same for every drawing whatever the size or shape of the image file.
+  // A clear margin round every drawing inside its frame: 7% of the drawing's own width and height on each side, so the
+  // margin is the same for every drawing whatever the size or shape of the image file. The margin is kept even where it
+  // reaches past the edge of the image file (a drawing close to the paper's edge): there the page itself shows, which
+  // is the same colour as the paper. The image file and its proportions are never changed.
   var b = p.box || [0, 0, 1, 1], padX = 0.07 * b[2], padY = 0.07 * b[3];
-  var bx = Math.max(0, b[0] - padX), by = Math.max(0, b[1] - padY);
-  var bw = Math.min(1 - bx, b[2] + 2 * padX), bh = Math.min(1 - by, b[3] + 2 * padY);
+  var bx = b[0] - padX, by = b[1] - padY;
+  var bw = b[2] + 2 * padX, bh = b[3] + 2 * padY;
   return { iw: iw, ih: ih, bx: bx, by: by, bw: bw, bh: bh, ratio: (bw * iw) / (bh * ih),
            targetH: opts.equalH || Math.min(opts.maxH || 560, (opts.baseH || 430) * Math.sqrt((0.803 * 0.869) / (b[2] * b[3]))) };
 };
