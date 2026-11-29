@@ -59,18 +59,46 @@ window.showRandomPlayer = function (opts) {
   return window.showPlayer(P[Math.floor(Math.random() * P.length)], opts);
 };
 
-/* Home hero: start on a random drawing, then fade to the next every few seconds.
-   Names link to our encyclopedia pages. Pauses on hover, keyboard focus, the Pause button, or a hidden tab;
-   stays still for visitors who ask their device for reduced motion. Space is reserved for the tallest drawing
-   so the page below never jumps. */
+/* Order of drawings for rotation. Each cycle is a fresh shuffle. A drawing of the musician now on screen is
+   deferred (kept at the front of the queue), never skipped, so every drawing appears and the same musician is
+   never shown twice in a row, including across cycles. putBack returns a drawing whose change was cancelled.
+   rand: optional random function (for tests). */
+window.rotationOrder = function (P, rand) {
+  rand = rand || Math.random;
+  var queue = [];
+  function refill() {
+    var fresh = [];
+    for (var i = 0; i < P.length; i++) if (queue.indexOf(i) === -1) fresh.push(i);
+    for (var j = fresh.length - 1; j > 0; j--) { var k = Math.floor(rand() * (j + 1)), t = fresh[j]; fresh[j] = fresh[k]; fresh[k] = t; }
+    queue = queue.concat(fresh);
+  }
+  return {
+    next: function (currentName) {
+      for (var pass = 0; pass < 2; pass++) {
+        for (var i = 0; i < queue.length; i++) {
+          if (P[queue[i]].name !== currentName) return queue.splice(i, 1)[0];
+        }
+        refill();
+      }
+      return queue.shift();  // only when every drawing shows the same musician
+    },
+    putBack: function (i) { if (queue.indexOf(i) === -1) queue.unshift(i); }
+  };
+};
+
+/* Home hero and Martin page: start on a random drawing, then fade to the next every few seconds.
+   Names link to our encyclopedia pages. Pauses on hover, keyboard focus, the Pause button, or a hidden tab; any
+   pause also cancels an image load or fade already under way (the drawing on screen stays). Stays still for
+   visitors who ask their device for reduced motion. Space is reserved for the tallest drawing (or a fixed frame
+   is used) so the page never jumps. */
 window.rotateHero = function (opts) {
   var $ = function (id) { return document.getElementById(id); };
   var P = opts.list, enc = opts.enc || {}, every = opts.every || 8000, fadeMs = 600;
-  var fig = $(opts.fig), box = $(opts.box), art = $(opts.link), names = $(opts.names), btn = $(opts.pause);
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var order = P.map(function (_, i) { return i; });
-  for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
-  var at = 0, timer = null, hovered = false, focused = false, stopped = false;
+  var fig = $(opts.fig), box = opts.box ? $(opts.box) : null, art = $(opts.link), names = $(opts.names), btn = $(opts.pause);
+  var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var order = window.rotationOrder(P, opts.rand);
+  var at = order.next(null), timer = null, fadeTimer = null, pending = null, attempt = 0;
+  var hovered = false, focused = false, stopped = false;
 
   function page(n) { return enc[n] ? opts.base + enc[n] + '.html' : null; }
   function show(p) {
@@ -87,57 +115,65 @@ window.rotateHero = function (opts) {
     });
   }
   function reserve() {
+    if (opts.frameAr || !box) return;  // fixed frame: nothing to reserve
     // Lay out every drawing with its own caption once, keep the tallest, then show the current one again.
     // Phones: every drawing the same height (no tall gap above short drawings).
     opts.equalH = window.innerWidth <= 820 ? (opts.phoneH || 360) : null;
     var max = 0;
     box.style.minHeight = '';
     P.forEach(function (p) { show(p); max = Math.max(max, fig.offsetHeight); });
-    show(P[order[at]]);
+    show(P[at]);
     box.style.minHeight = Math.ceil(max) + 'px';
   }
-  function nextIndex() {
-    var cur = P[order[at]].name;
-    for (var step = 1; step < order.length; step++) {
-      var k = (at + step) % order.length;
-      if (P[order[k]].name !== cur) return k;
-    }
-    return (at + 1) % order.length;
+  function paused() { return hovered || focused || stopped || !!document.hidden; }
+  function schedule() { clearTimeout(timer); timer = still ? null : setTimeout(advance, every); }
+  // Abandon a change under way: the next drawing goes back to the front of the queue, the fade is undone.
+  function cancelChange() {
+    attempt++;
+    if (pending !== null) { order.putBack(pending); pending = null; }
+    if (fadeTimer) { clearTimeout(fadeTimer); fadeTimer = null; }
+    fig.classList.remove('is-fading');
+    schedule();
   }
-  function paused() { return hovered || focused || stopped || document.hidden; }
-  function schedule() { clearTimeout(timer); if (!still) timer = setTimeout(advance, every); }
+  function onPause() { if (paused()) cancelChange(); }
   function advance() {
     if (paused()) return schedule();
-    var k = nextIndex(), pre = new Image();
+    var k = order.next(P[at].name), mine = ++attempt, pre = new Image();
+    pending = k;
     pre.onload = pre.onerror = function () {
-      if (paused()) return schedule();
+      if (mine !== attempt) return;                 // cancelled meanwhile
+      if (paused()) return cancelChange();
       fig.classList.add('is-fading');
-      setTimeout(function () {
-        at = k; show(P[order[at]]);
+      fadeTimer = setTimeout(function () {
+        fadeTimer = null;
+        if (mine !== attempt) return;
+        if (paused()) return cancelChange();
+        pending = null; at = k; show(P[at]);
         fig.classList.remove('is-fading');
         schedule();
       }, fadeMs);
     };
-    pre.src = P[order[k]].img;
+    pre.src = P[k].img;
   }
 
-  show(P[order[at]]);
-  if (opts.frameAr) reserve = function () {};  // fixed frame: nothing to reserve
+  show(P[at]);
   reserve();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
   var resizing = null;
   window.addEventListener('resize', function () { clearTimeout(resizing); resizing = setTimeout(reserve, 150); });
   if (still || P.length < 2) { if (btn) btn.hidden = true; return; }
-  fig.addEventListener('mouseenter', function () { hovered = true; });
+  fig.addEventListener('mouseenter', function () { hovered = true; onPause(); });
   fig.addEventListener('mouseleave', function () { hovered = false; });
-  fig.addEventListener('focusin', function () { focused = true; });
+  fig.addEventListener('focusin', function () { focused = true; onPause(); });
   fig.addEventListener('focusout', function () { focused = false; });
+  document.addEventListener('visibilitychange', onPause);
   if (btn) {
     btn.hidden = false;
     btn.addEventListener('click', function () {
       stopped = !stopped;
       btn.textContent = stopped ? 'Play' : 'Pause';
       btn.setAttribute('aria-label', stopped ? 'Play the rotating drawings' : 'Pause the rotating drawings');
+      onPause();
     });
   }
   schedule();
