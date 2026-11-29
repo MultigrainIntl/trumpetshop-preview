@@ -238,5 +238,6 @@ window.HERO_PLAYERS = [
     { name: "Trombone Shorty", img: 'images/hero/trombone-shorty-profile.webp', box: [0.281, 0.057, 0.698, 0.895], wiki: 'https://en.wikipedia.org/wiki/Trombone_Shorty', alt: "Drawing of Trombone Shorty in profile with a trumpet" },
     { name: "Chuck Mangione", img: 'images/hero/chuck-mangione-laughing.webp', box: [0.393, 0.018, 0.574, 0.963], wiki: 'https://en.wikipedia.org/wiki/Chuck_Mangione', alt: "Drawing of Chuck Mangione in his hat, laughing and hugging his flugelhorn" },
     { name: "Chuck Mangione", img: 'images/hero/chuck-mangione-dancing.webp', box: [0.453, 0.021, 0.466, 0.957], wiki: 'https://en.wikipedia.org/wiki/Chuck_Mangione', alt: "Drawing of Chuck Mangione in his hat, dancing with his flugelhorn" },
-    { name: "Adolph Herseth", img: 'images/hero/adolph-herseth.webp', box: [0.361, 0.035, 0.616, 0.918], wiki: 'https://en.wikipedia.org/wiki/Adolph_Herseth', alt: "Drawing of Adolph Herseth in white tie, holding his trumpet" }
+    { name: "Adolph Herseth", img: 'images/hero/adolph-herseth.webp', box: [0.361, 0.035, 0.616, 0.918], wiki: 'https://en.wikipedia.org/wiki/Adolph_Herseth', alt: "Drawing of Adolph Herseth in white tie, holding his trumpet" },
+    { name: "Duško Gojković", img: 'images/hero/dusko-gojkovic-flugelhorn.webp', size: [1536, 1024], box: [0.227, 0.016, 0.75, 0.953], wiki: '', alt: "Drawing of Duško Gojković playing the flugelhorn" }
 ];
