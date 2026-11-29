@@ -65,9 +65,16 @@ def image_size(path):
 # ---------- where the drawing sits on the paper ----------
 def measure_box(path):
     """Fraction box [x, y, w, h] around the pencil work: pixels darker than the paper, ignoring specks.
-    Calibrated against the 55 hand-placed drawings (typical difference about 1% of the image)."""
+    Calibrated against the 55 hand-placed drawings (typical difference about 1% of the image).
+    Transparent areas are treated as white paper."""
     from PIL import Image, ImageFilter
-    im = Image.open(path).convert("L")
+    src = Image.open(path)
+    if src.mode in ("RGBA", "LA", "PA") or "transparency" in src.info:
+        # Transparent background: lay it on white paper first (in memory only; the file is never changed), so
+        # invisible pixels count as paper, not as pencil.
+        rgba = src.convert("RGBA")
+        src = Image.alpha_composite(Image.new("RGBA", rgba.size, (255, 255, 255, 255)), rgba)
+    im = src.convert("L")
     w, h = im.size
     sm = im.resize((max(1, w // 4), max(1, h // 4))).filter(ImageFilter.MinFilter(3))
     W, H = sm.size

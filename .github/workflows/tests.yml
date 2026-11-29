@@ -20,3 +20,10 @@ jobs:
         run: node tests/rotation.test.js
       - name: Drawing lists match the image files (any size)
         run: python3 -I tools/drawings.py check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow for the measuring tests
+        run: python -m pip install pillow==11.3.0
+      - name: Transparent drawings are measured by their visible drawing
+        run: python tests/test_drawings.py
