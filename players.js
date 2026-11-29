@@ -18,12 +18,15 @@ window.PLAYERS = [
     { name: 'Lee Morgan', img: 'images/players/lee-morgan-2.webp', box: [0.327, 0.029, 0.62, 0.885], wiki: 'https://en.wikipedia.org/wiki/Lee_Morgan', alt: 'Drawing of Lee Morgan looking over his shoulder' }
   ];
 
-/* Show one random drawing inside a figure: only the pencil work, sized evenly, paper blended into the page. */
+/* Size of one drawing. p.size = [width, height] of the image file in pixels (any size works; drawings without it
+   are the original 1536 x 1024). p.box = [x, y, w, h], the part of the image holding the drawing, as fractions of
+   the image (measured by tools/drawings.py). */
 window.playerSize = function (p, opts) {
+  var iw = (p.size && p.size[0]) || 1536, ih = (p.size && p.size[1]) || 1024;
   var b = p.box || [0, 0, 1, 1], pad = 0.03;
   var bx = Math.max(0, b[0] - pad), by = Math.max(0, b[1] - pad);
   var bw = Math.min(1 - bx, b[2] + 2 * pad), bh = Math.min(1 - by, b[3] + 2 * pad);
-  return { bx: bx, by: by, bw: bw, bh: bh, ratio: (bw * 1536) / (bh * 1024),
+  return { iw: iw, ih: ih, bx: bx, by: by, bw: bw, bh: bh, ratio: (bw * iw) / (bh * ih),
            targetH: opts.equalH || Math.min(opts.maxH || 560, (opts.baseH || 430) * Math.sqrt((0.803 * 0.869) / (b[2] * b[3]))) };
 };
 
@@ -39,12 +42,12 @@ window.showPlayer = function (p, opts) {
     // Fixed frame (width:height = frameAr): every drawing fits inside it, centred both ways, so the frame and the
     // text flowing around it never change size. Tall drawings fill the height; wide ones fill the width and sit in
     // the middle rather than sinking to the bottom.
-    var W = 1, H = 1 / opts.frameAr, k = Math.min(H / (s.bh * 1024), W / (s.bw * 1536));
+    var W = 1, H = 1 / opts.frameAr, k = Math.min(H / (s.bh * s.ih), W / (s.bw * s.iw));
     fig.style.setProperty('--ar', String(opts.frameAr));
     if (opts.frameW) fig.style.setProperty('--w', opts.frameW + 'px');
-    img.style.width = (1536 * k / W * 100).toFixed(3) + '%';
-    img.style.left = (((W - s.bw * 1536 * k) / 2 - s.bx * 1536 * k) / W * 100).toFixed(3) + '%';
-    img.style.top = (((H - s.bh * 1024 * k) / 2 - s.by * 1024 * k) / H * 100).toFixed(3) + '%';
+    img.style.width = (s.iw * k / W * 100).toFixed(3) + '%';
+    img.style.left = (((W - s.bw * s.iw * k) / 2 - s.bx * s.iw * k) / W * 100).toFixed(3) + '%';
+    img.style.top = (((H - s.bh * s.ih * k) / 2 - s.by * s.ih * k) / H * 100).toFixed(3) + '%';
     return p;
   }
   fig.style.setProperty('--w', Math.round(s.targetH * s.ratio) + 'px');
