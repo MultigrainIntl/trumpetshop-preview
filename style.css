@@ -354,3 +354,8 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 /* About page: the caption always has room for two lines (the longest caption, two names plus Pause/Play, wraps on
    phones), so changing drawings never moves the text below. */
 #about-player figcaption { min-height: 48px; box-sizing: border-box; }
+/* Home hero balance: every drawing sits in the same fixed frame, centred, and the headline is centred beside it.
+   The caption always has room for two lines (two names wrap on phones), so nothing below ever moves. */
+.hero .inner { align-items: center; }
+#hero-pic { justify-content: center; }
+.hero-player figcaption { min-height: 48px; box-sizing: border-box; }

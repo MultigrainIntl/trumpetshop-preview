@@ -111,7 +111,7 @@
   var HOME = window.HOME || {};
   window.rotateHero({ list: window.HERO_PLAYERS, enc: window.ENC_MUSICIANS, base: 'encyclopedia/musicians/', every: 8000,
                       box: 'hero-pic', fig: 'hero-player', img: 'hero-img', link: 'hero-link', names: 'hero-names',
-                      pause: 'hero-pause', baseH: 400, maxH: 480 });
+                      pause: 'hero-pause', frameAr: 1.05, frameW: 520 });  // fixed, centred frame: every drawing balanced
   var FEATURED = ['149-56755', '235-159701', '078-3563', '164-824745'];
   document.getElementById('featured-list').innerHTML =
     FEATURED.map(T.byId).filter(Boolean).map(T.card).join('');
