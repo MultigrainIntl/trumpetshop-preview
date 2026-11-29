@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Martin Committee trumpets — The Trumpet Shop</title>
-<meta name="description" content="Martin Committee trumpets at The Trumpet Shop: every one we have, with photos, condition notes and prices.">
+<title>Martin trumpets — The Trumpet Shop</title>
+<meta name="description" content="Martin trumpets at The Trumpet Shop, including the famous Committee: every one we have, with photos, condition notes and prices.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,25 +47,20 @@
     <div class="inner">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="horns.html">Used &amp; vintage</a> › Martin</nav>
       <div class="section-head">
-        <h1 id="mc-title" class="page-title">Martin Committee trumpets</h1>
+        <h1 id="mc-title" class="page-title">Martin trumpets</h1>
       </div>
-      <p class="mc-lede">Every Martin Committee we have, with its photos, condition notes and price. Ask us about any of them, or tell us which year and bore you're looking for.</p>
-      <div class="mc-intro" role="note">
-        <b>Charley's introduction goes here.</b> A few lines in his own words about Martin Committees and why players love them.
-      </div>
-      <p class="search-status" id="mc-status" role="status" aria-live="polite"></p>
-      <ul class="catalogue" id="mc-list"></ul>
+      <p class="mc-lede">The story of the Martin Committee, the horn of jazz, and every Martin we have. <a class="mc-jump" id="mc-jump" href="#mc-horns">See the Martins we have ↓</a></p>
     </div>
   </section>
 
-  <section class="section mc-history" aria-labelledby="hist-title">
+  <section class="section mc-history mc-story" aria-labelledby="hist-title">
     <div class="inner mc-flow">
       <h2 id="hist-title" class="page-title">The horn of jazz</h2>
       <figure class="mc-player" id="mc-player">
-        <a id="player-link" class="mc-art" href="https://en.wikipedia.org/wiki/Lee_Morgan" target="_blank" rel="noopener">
+        <a id="player-link" class="mc-art" href="encyclopedia/musicians/lee-morgan.html">
           <img id="player-img" src="images/players/lee-morgan.jpg" alt="Drawing of Lee Morgan holding his trumpet">
         </a>
-        <figcaption><a id="player-name" href="https://en.wikipedia.org/wiki/Lee_Morgan" target="_blank" rel="noopener">Lee Morgan</a> · illustration</figcaption>
+        <figcaption>Meet <span id="player-names"><a href="encyclopedia/musicians/lee-morgan.html">Lee Morgan</a></span> → · illustration <button type="button" id="player-pause" class="hero-pause" hidden aria-label="Pause the rotating drawings">Pause</button></figcaption>
       </figure>
       <p>The Committee trumpet was made by the Martin Band Instrument Company of Elkhart, Indiana, and first appeared in the late 1930s. It was designed by Renold Schilke, later famous for his own trumpets.</p>
       <p>Its name comes from the "committee" of leading players and teachers who tried the prototypes and gave their opinions. Schilke himself liked to say the horn was really designed by "a committee of one."</p>
@@ -75,17 +70,29 @@
       <p class="mc-sources">Sources: <a href="https://en.wikipedia.org/wiki/Martin_Band_Instrument_Company" target="_blank" rel="noopener">Wikipedia, Martin Band Instrument Company</a> · <a href="https://www.mim.be/en/collection-piece/b-flat-trumpet" target="_blank" rel="noopener">Musical Instruments Museum, Brussels</a> · <a href="https://www.everythingtrumpet.com/gearhead/Martin_Committee.html" target="_blank" rel="noopener">Everything Trumpet</a></p>
     </div>
   </section>
+
+  <section class="section" id="mc-horns" aria-labelledby="horns-title">
+    <div class="inner">
+      <h2 id="horns-title" class="page-title">The Martins we have</h2>
+      <p class="mc-lede">Every Martin we have, from the famous Committee to earlier Handcraft models, with its photos, condition notes and price. Ask us about any of them, or tell us which year and bore you're looking for.</p>
+      <div class="mc-intro" role="note">
+        <b>Charley's introduction goes here.</b> A few lines in his own words about Martin Committees and why players love them.
+      </div>
+      <p class="search-status" id="mc-status" role="status" aria-live="polite"></p>
+      <ul class="catalogue" id="mc-list"></ul>
+    </div>
+  </section>
 </main>
 
 <section class="band" id="contact" aria-labelledby="contact-title">
   <div class="inner">
     <div>
-      <h2 id="contact-title">Looking for a particular Committee?</h2>
+      <h2 id="contact-title">Looking for a particular Martin?</h2>
       <p>Tell us the year, bore or finish you're after and ask us anything.</p>
     </div>
     <div class="lines">
       <a href="tel:+12018701456">(201) 870-1456</a>
-      <a href="mailto:info@thetrumpetshop.com?subject=Martin%20Committee">info@TheTrumpetShop.com</a>
+      <a href="mailto:info@thetrumpetshop.com?subject=Martin%20trumpet">info@TheTrumpetShop.com</a>
     </div>
   </div>
 </section>
@@ -101,16 +108,23 @@
 (function () {
   var T = window.TTS;
 
-  // A different musician each time the page loads; each links to their Wikipedia page.
+  // Rotating drawings (same behaviour as the home page); each name links to that musician's encyclopedia page.
+  // The drawing sits in a fixed frame so the story text beside it never reflows.
+  window.rotateHero({ list: window.PLAYERS, enc: window.ENC_MUSICIANS, base: 'encyclopedia/musicians/', every: 8000,
+                      fig: 'mc-player', img: 'player-img', link: 'player-link', names: 'player-names',
+                      pause: 'player-pause', frameAr: 0.9 });
 
-  window.showRandomPlayer({ fig: 'mc-player', img: 'player-img', link: 'player-link', name: 'player-name' });
-
-  var horns =T.H.filter(function (h) { return /committee/i.test(h.name) && h.status !== 'sold'; });
+  // Every Martin-labelled horn (Committee and other models), Committees first.
+  function isMartin(h) { return /\bmartin\b/i.test(h.name) || /\bmartin\b/i.test(h.make || ''); }
+  var horns = T.H.filter(function (h) { return isMartin(h) && h.status !== 'sold'; });
   horns.sort(function (a, b) { return a.name.localeCompare(b.name); });
+  var committees = horns.filter(function (h) { return /committee/i.test(h.name); }).length;
   document.getElementById('mc-list').innerHTML = horns.map(T.card).join('');
+  if (horns.length) document.getElementById('mc-jump').textContent = 'See the ' + horns.length + (horns.length === 1 ? ' Martin' : ' Martins') + ' we have ↓';
   document.getElementById('mc-status').textContent = horns.length
-    ? horns.length + (horns.length === 1 ? ' Martin Committee.' : ' Martin Committees.')
-    : 'No Martin Committees right now. Call or email us and ask.';
+    ? horns.length + (horns.length === 1 ? ' Martin trumpet' : ' Martin trumpets') +
+      (committees ? ', including ' + committees + (committees === 1 ? ' Committee.' : ' Committees.') : '.')
+    : 'No Martin trumpets right now. Call or email us and ask.';
 })();
 </script>
 </body>
