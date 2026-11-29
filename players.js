@@ -23,9 +23,13 @@ window.PLAYERS = [
    the image (measured by tools/drawings.py). */
 window.playerSize = function (p, opts) {
   var iw = (p.size && p.size[0]) || 1536, ih = (p.size && p.size[1]) || 1024;
-  var b = p.box || [0, 0, 1, 1], pad = 0.03;
-  var bx = Math.max(0, b[0] - pad), by = Math.max(0, b[1] - pad);
-  var bw = Math.min(1 - bx, b[2] + 2 * pad), bh = Math.min(1 - by, b[3] + 2 * pad);
+  // A clear margin round every drawing inside its frame: 7% of the drawing's own width and height on each side, so the
+  // margin is the same for every drawing whatever the size or shape of the image file. The margin is kept even where it
+  // reaches past the edge of the image file (a drawing close to the paper's edge): there the page itself shows, which
+  // is the same colour as the paper. The image file and its proportions are never changed.
+  var b = p.box || [0, 0, 1, 1], padX = 0.07 * b[2], padY = 0.07 * b[3];
+  var bx = b[0] - padX, by = b[1] - padY;
+  var bw = b[2] + 2 * padX, bh = b[3] + 2 * padY;
   return { iw: iw, ih: ih, bx: bx, by: by, bw: bw, bh: bh, ratio: (bw * iw) / (bh * ih),
            targetH: opts.equalH || Math.min(opts.maxH || 560, (opts.baseH || 430) * Math.sqrt((0.803 * 0.869) / (b[2] * b[3]))) };
 };
@@ -199,7 +203,6 @@ window.HERO_PLAYERS = [
     { name: "Alison Balsom", img: 'images/hero/alison-balsom-natural-trumpet.webp', box: [0.342, 0.025, 0.592, 0.953], wiki: 'https://en.wikipedia.org/wiki/Alison_Balsom', alt: "Drawing of Alison Balsom with a trumpet" },
     { name: "Alison Balsom", img: 'images/hero/alison-balsom-white-dress.webp', box: [0.435, 0.023, 0.503, 0.918], wiki: 'https://en.wikipedia.org/wiki/Alison_Balsom', alt: "Drawing of Alison Balsom with a trumpet" },
     { name: "Arturo Sandoval", img: 'images/hero/arturo-sandoval-performing.webp', box: [0.284, 0.039, 0.684, 0.902], wiki: 'https://en.wikipedia.org/wiki/Arturo_Sandoval', alt: "Drawing of Arturo Sandoval with a trumpet" },
-    { name: "Arturo Sandoval", img: 'images/hero/arturo-sandoval-upright-trumpet.webp', box: [0.47, 0.0, 0.503, 0.986], wiki: 'https://en.wikipedia.org/wiki/Arturo_Sandoval', alt: "Drawing of Arturo Sandoval with a trumpet" },
     { name: "Bunny Berigan", img: 'images/hero/bunny-berigan.webp', box: [0.327, 0.037, 0.634, 0.914], wiki: 'https://en.wikipedia.org/wiki/Bunny_Berigan', alt: "Drawing of Bunny Berigan with a trumpet" },
     { name: "Chet Baker", img: 'images/hero/chet-baker.webp', box: [0.276, 0.07, 0.66, 0.881], wiki: 'https://en.wikipedia.org/wiki/Chet_Baker', alt: "Drawing of Chet Baker with a trumpet" },
     { name: "Chris Botti", img: 'images/hero/chris-botti.webp', box: [0.478, 0.053, 0.473, 0.859], wiki: 'https://en.wikipedia.org/wiki/Chris_Botti', alt: "Drawing of Chris Botti with a trumpet" },

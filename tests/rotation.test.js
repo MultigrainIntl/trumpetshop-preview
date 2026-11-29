@@ -74,7 +74,9 @@ function checkOrder(P, label, minEach = 8) {
     assert.ok(Math.min(...counts) >= minEach, `${label} seed ${s}: a drawing appeared only ${Math.min(...counts)} times in 10 cycles`);
   }
 }
-test('home: all 39 drawings appear, no consecutive repeats (300 seeds x 10 cycles)', () => checkOrder(W.HERO_PLAYERS, 'home'));
+test(`home: all ${W.HERO_PLAYERS.length} drawings appear, no consecutive repeats (300 seeds x 10 cycles)`, () => checkOrder(W.HERO_PLAYERS, 'home'));
+test('the cut-off Sandoval drawing (upright trumpet) is not shown', () =>
+  assert.ok(!W.HERO_PLAYERS.concat(W.PLAYERS).some(p => /arturo-sandoval-upright-trumpet/.test(p.img))));
 test('Martin: all 16 drawings appear, no consecutive repeats (300 seeds x 10 cycles)', () => checkOrder(W.PLAYERS, 'martin'));
 test('lopsided list [A,A,A,B]: every drawing still appears, alternating', () => {
   const P = [{ name: 'A', img: 'a1' }, { name: 'A', img: 'a2' }, { name: 'A', img: 'a3' }, { name: 'B', img: 'b' }];
@@ -143,6 +145,41 @@ test('the same drawing on a different-size canvas is placed the same (portrait 1
   const r0 = W.playerSize(Object.assign({}, orig, { box: b }), {}), r1 = W.playerSize(moved, {});
   // Same shape of drawing area (padding differs slightly because it is a fraction of each canvas).
   assert.ok(Math.abs(r0.ratio - r1.ratio) / r0.ratio < 0.08, `ratios ${r0.ratio} vs ${r1.ratio}`);
+});
+
+// Margin: every drawing keeps 7% of its own width and height on every side inside its frame, even when the drawing
+// touches the edge of its image file (reviewer finding on 5a782a2: clamping at the image edge removed it).
+const MARGIN = 0.07;
+function margins(p, frameAr) {
+  // Place the drawing in a fixed frame as showPlayer does, and measure the space round the drawing as a fraction of its size.
+  const s = W.playerSize(p, {}), b = p.box, iw = s.iw, ih = s.ih;
+  const H = 1 / frameAr, k = Math.min(H / (s.bh * ih), 1 / (s.bw * iw));
+  const left = (1 - s.bw * iw * k) / 2 - s.bx * iw * k, top = (H - s.bh * ih * k) / 2 - s.by * ih * k;
+  const dx0 = left + b[0] * iw * k, dy0 = top + b[1] * ih * k, dw = b[2] * iw * k, dh = b[3] * ih * k;
+  return { left: dx0 / dw, right: (1 - dx0 - dw) / dw, top: dy0 / dh, bottom: (H - dy0 - dh) / dh };
+}
+const EDGE_CASES = [];
+for (const size of [[1536, 1024], [1200, 1700]]) {               // landscape and portrait image files
+  for (const [edge, box] of [['left', [0, 0.2, 0.5, 0.6]], ['right', [0.5, 0.2, 0.5, 0.6]],
+                             ['top', [0.25, 0, 0.5, 0.6]], ['bottom', [0.25, 0.4, 0.5, 0.6]],
+                             ['all four', [0, 0, 1, 1]]]) {
+    EDGE_CASES.push({ label: `${size[0]} x ${size[1]}, drawing touching ${edge}`, p: { name: 'X', img: 'x', size, box } });
+  }
+}
+for (const c of EDGE_CASES) {
+  test(`margin of at least 7% on every side: ${c.label}`, () => {
+    const m = margins(c.p, 1.05);
+    for (const [side, v] of Object.entries(m)) assert.ok(v >= MARGIN - 1e-9, `${side} margin ${v.toFixed(4)} < ${MARGIN}`);
+  });
+}
+test('margin of at least 7% on every side for every listed drawing (home, About and Martin)', () => {
+  const short = [];
+  for (const p of [...W.HERO_PLAYERS, ...W.PLAYERS]) {
+    const m = margins(Object.assign({ box: [0, 0, 1, 1] }, p), 1.05);
+    const worst = Math.min(...Object.values(m));
+    if (worst < MARGIN - 1e-9) short.push(`${p.img} ${worst.toFixed(4)}`);
+  }
+  assert.deepStrictEqual(short, []);
 });
 
 console.log(failures ? `\n${failures} test(s) failed` : '\nall tests passed');
