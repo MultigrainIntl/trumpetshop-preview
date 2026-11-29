@@ -112,7 +112,7 @@
   // The drawing sits in a fixed frame so the story text beside it never reflows.
   window.rotateHero({ list: window.PLAYERS, enc: window.ENC_MUSICIANS, base: 'encyclopedia/musicians/', every: 8000,
                       fig: 'mc-player', img: 'player-img', link: 'player-link', names: 'player-names',
-                      pause: 'player-pause', frameAr: 0.9 });
+                      pause: 'player-pause', frameAr: 1.05 });
 
   // Every Martin-labelled horn (Committee and other models), Committees first.
   function isMartin(h) { return /\bmartin\b/i.test(h.name) || /\bmartin\b/i.test(h.make || ''); }
