@@ -74,7 +74,9 @@ function checkOrder(P, label, minEach = 8) {
     assert.ok(Math.min(...counts) >= minEach, `${label} seed ${s}: a drawing appeared only ${Math.min(...counts)} times in 10 cycles`);
   }
 }
-test('home: all 39 drawings appear, no consecutive repeats (300 seeds x 10 cycles)', () => checkOrder(W.HERO_PLAYERS, 'home'));
+test(`home: all ${W.HERO_PLAYERS.length} drawings appear, no consecutive repeats (300 seeds x 10 cycles)`, () => checkOrder(W.HERO_PLAYERS, 'home'));
+test('the cut-off Sandoval drawing (upright trumpet) is not shown', () =>
+  assert.ok(!W.HERO_PLAYERS.concat(W.PLAYERS).some(p => /arturo-sandoval-upright-trumpet/.test(p.img))));
 test('Martin: all 16 drawings appear, no consecutive repeats (300 seeds x 10 cycles)', () => checkOrder(W.PLAYERS, 'martin'));
 test('lopsided list [A,A,A,B]: every drawing still appears, alternating', () => {
   const P = [{ name: 'A', img: 'a1' }, { name: 'A', img: 'a2' }, { name: 'A', img: 'a3' }, { name: 'B', img: 'b' }];
