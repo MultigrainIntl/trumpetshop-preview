@@ -30,7 +30,7 @@
       <a href="encyclopedia/">Encyclopedia</a>
       <a href="horns.html">New horns</a>
       <a href="horns.html">Mouthpieces</a>
-      <a href="#how">About</a>
+      <a href="about.html">About</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="head-contact"><a href="tel:+12018701456">(201) 870-1456</a></div>
@@ -111,7 +111,7 @@
   var HOME = window.HOME || {};
   window.rotateHero({ list: window.HERO_PLAYERS, enc: window.ENC_MUSICIANS, base: 'encyclopedia/musicians/', every: 8000,
                       box: 'hero-pic', fig: 'hero-player', img: 'hero-img', link: 'hero-link', names: 'hero-names',
-                      pause: 'hero-pause', baseH: 400, maxH: 480 });
+                      pause: 'hero-pause', frameAr: 1.05, frameW: 520 });  // fixed, centred frame: every drawing balanced
   var FEATURED = ['149-56755', '235-159701', '078-3563', '164-824745'];
   document.getElementById('featured-list').innerHTML =
     FEATURED.map(T.byId).filter(Boolean).map(T.card).join('');

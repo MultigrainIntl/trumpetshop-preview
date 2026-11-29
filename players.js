@@ -36,14 +36,15 @@ window.showPlayer = function (p, opts) {
   if (name) { name.textContent = p.name; if (p.wiki) name.href = p.wiki; else name.removeAttribute('href'); }
   var s = window.playerSize(p, opts);
   if (opts.frameAr) {
-    // Fixed frame (width:height = frameAr): every drawing fits inside it, centred and standing on the bottom,
-    // so the frame and the text flowing around it never change size.
+    // Fixed frame (width:height = frameAr): every drawing fits inside it, centred both ways, so the frame and the
+    // text flowing around it never change size. Tall drawings fill the height; wide ones fill the width and sit in
+    // the middle rather than sinking to the bottom.
     var W = 1, H = 1 / opts.frameAr, k = Math.min(H / (s.bh * 1024), W / (s.bw * 1536));
     fig.style.setProperty('--ar', String(opts.frameAr));
     if (opts.frameW) fig.style.setProperty('--w', opts.frameW + 'px');
     img.style.width = (1536 * k / W * 100).toFixed(3) + '%';
     img.style.left = (((W - s.bw * 1536 * k) / 2 - s.bx * 1536 * k) / W * 100).toFixed(3) + '%';
-    img.style.top = (((H - s.bh * 1024 * k) - s.by * 1024 * k) / H * 100).toFixed(3) + '%';
+    img.style.top = (((H - s.bh * 1024 * k) / 2 - s.by * 1024 * k) / H * 100).toFixed(3) + '%';
     return p;
   }
   fig.style.setProperty('--w', Math.round(s.targetH * s.ratio) + 'px');

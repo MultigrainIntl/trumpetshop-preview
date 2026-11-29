@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About — The Trumpet Shop</title>
+<meta name="description" content="The Trumpet Shop: a trumpet shop and a trumpet encyclopedia, by trumpet players, for trumpet players.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<div class="sample-bar" role="note">
+  <div class="inner"><strong>Design sample, not a live site.</strong> Horns, prices and contact details are from the old site's archived pages (April 2023) and are not current.</div>
+</div>
+
+<header class="site-head">
+  <div class="inner">
+    <a class="wordmark" href="index.html" aria-label="The Trumpet Shop, home">
+      <b>The Trumpet Shop</b>
+      <span>Used, vintage &amp; new trumpets</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="horns.html">Used &amp; vintage</a>
+      <a href="martin-committee.html">Martin Committee</a>
+      <a href="encyclopedia/">Encyclopedia</a>
+      <a href="horns.html">New horns</a>
+      <a href="horns.html">Mouthpieces</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="head-contact"><a href="tel:+12018701456">(201) 870-1456</a></div>
+    <form class="search" role="search" action="horns.html">
+      <label class="sr-only" for="q">Search horns</label>
+      <input id="q" name="q" type="search" placeholder="Search: make, model, year, item #" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <section class="section first about-open" aria-labelledby="about-title">
+    <div class="inner">
+      <p class="eyebrow">About The Trumpet Shop</p>
+      <h1 id="about-title" class="page-title">By trumpet players, for trumpet players.</h1>
+      <div class="about-prose">
+        <p class="about-lead">Every trumpet player knows the search. The horn that almost fits. The mouthpiece that's nearly right. The record you play over and over, wondering what Clifford Brown had in his hands, and how he made it sing.</p>
+        <p class="about-lead">The Trumpet Shop was built for that search.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="shop-title">
+    <div class="inner"><div class="about-prose">
+      <h2 id="shop-title" class="page-title">A shop that's on your side</h2>
+      <p>We help you find a horn that suits the way <em>you</em> play, not the one we'd most like to sell. Every used horn is checked and in excellent playing condition before we offer it, and every one ships expedited and fully insured. Alongside our <a href="horns.html">used and vintage horns</a>, we carry new instruments and mouthpieces from makers we admire.</p>
+      <p>Ask us anything. Finding your needle in the haystack is the part of the job we enjoy most.</p>
+    </div></div>
+  </section>
+
+  <section class="section mc-history" aria-labelledby="stories-title">
+    <div class="inner mc-flow">
+      <h2 id="stories-title" class="page-title">The players, the horns, the stories</h2>
+      <figure class="mc-player" id="about-player">
+        <a id="about-link" class="mc-art" href="encyclopedia/musicians.html">
+          <img id="about-img" src="images/hero/louis-armstrong-smiling.webp" alt="Drawing of Louis Armstrong with a trumpet">
+        </a>
+        <figcaption>Meet <span id="about-names"></span> → · illustration <button type="button" id="about-pause" class="hero-pause" hidden aria-label="Pause the rotating drawings">Pause</button></figcaption>
+      </figure>
+      <p>Our <a href="encyclopedia/">encyclopedia</a> brings together the great trumpeters, from King Oliver and Louis Armstrong to Wynton Marsalis and Alison Balsom, along with the instruments they played.</p>
+      <p>Each musician's page gathers their horns, their albums and the musicians they recorded with. The makers and models are here too. Every fact links to the source it came from, and where the history is uncertain, we say so plainly.</p>
+      <h2 class="page-title about-sub">Why it matters</h2>
+      <p>A horn is more than brass. The <a href="martin-committee.html">Martin Committee</a> is the trumpet Miles Davis, Dizzy Gillespie and Chet Baker played. When you know where an instrument comes from, and who made music with it, you choose it differently, and you play it differently.</p>
+      <p>That's why our shop and our encyclopedia live side by side.</p>
+      <p class="motto">Making the trumpet world a better place.</p>
+    </div>
+  </section>
+</main>
+
+<section class="band" id="contact" aria-labelledby="contact-title">
+  <div class="inner">
+    <div>
+      <h2 id="contact-title">Tell us what you're looking for.</h2>
+      <p>We'd love to help.</p>
+    </div>
+    <div class="lines">
+      <a href="tel:+12018701456">(201) 870-1456</a>
+      <a href="mailto:info@thetrumpetshop.com">info@TheTrumpetShop.com</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="inner">The Trumpet Shop · Design sample v0.2, November 2026 · <a href="admin/">Staff login</a></div>
+</footer>
+
+<script src="players.js"></script>
+<script>
+  // Rotating drawings (same behaviour as the home and Martin pages), in a fixed frame so the text never reflows.
+  window.rotateHero({ list: window.HERO_PLAYERS, enc: window.ENC_MUSICIANS, base: 'encyclopedia/musicians/', every: 8000,
+                      fig: 'about-player', img: 'about-img', link: 'about-link', names: 'about-names',
+                      pause: 'about-pause', frameAr: 1.05 });
+</script>
+</body>
+</html>

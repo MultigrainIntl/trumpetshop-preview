@@ -344,3 +344,18 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .hero-pause:hover, .hero-pause:focus-visible { color: var(--lining); border-color: var(--lining); }
 /* Phones: size each drawing as on desktop (capped to the screen width) so every drawing gets the same reserved space. */
 @media (max-width: 820px) { .hero .hero-player { width: var(--w, 100%); max-width: 100%; margin: 0 auto; } }
+
+/* About page */
+.about-prose { max-width: 70ch; }
+.about-prose p { margin: 0 0 16px; }
+.about-lead { font: 400 clamp(19px, 2.2vw, 23px)/1.55 var(--display); color: var(--ink); }
+.about-sub { margin-top: 32px; }
+.about-open h1, .about-prose h2 { margin-bottom: 18px; }
+/* About page: the caption always has room for two lines (the longest caption, two names plus Pause/Play, wraps on
+   phones), so changing drawings never moves the text below. */
+#about-player figcaption { min-height: 48px; box-sizing: border-box; }
+/* Home hero balance: every drawing sits in the same fixed frame, centred, and the headline is centred beside it.
+   The caption always has room for two lines (two names wrap on phones), so nothing below ever moves. */
+.hero .inner { align-items: center; }
+#hero-pic { justify-content: center; }
+.hero-player figcaption { min-height: 48px; box-sizing: border-box; }
