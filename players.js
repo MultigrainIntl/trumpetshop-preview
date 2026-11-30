@@ -197,7 +197,8 @@ window.ENC_MUSICIANS = {
   "Gabriel Mervine": "gabriel-mervine", "Laura Jurd": "laura-jurd", "Lee Morgan": "lee-morgan",
   "Louis Armstrong": "louis-armstrong", "Maynard Ferguson": "maynard-ferguson", "Miles Davis": "miles-davis",
   "Rafael Méndez": "rafael-mendez", "Roy Eldridge": "roy-eldridge", "Snooky Young": "snooky-young", "Trombone Shorty": "trombone-shorty",
-  "Wynton Marsalis": "wynton-marsalis"
+  "Wynton Marsalis": "wynton-marsalis",
+  "Lew Soloff": "lew-soloff", "Maurice André": "maurice-andre", "Art Farmer": "art-farmer", "Hugh Masekela": "hugh-masekela", "Ray Anthony": "ray-anthony"
 };
 
 window.HERO_PLAYERS = [
@@ -245,5 +246,10 @@ window.HERO_PLAYERS = [
     { name: "Snooky Young", img: 'images/hero/snooky-young-holding.webp', size: [1536, 1024], box: [0.378, 0.043, 0.521, 0.906], wiki: '', alt: "Drawing of Snooky Young in a cap, smiling and holding his trumpet" },
     { name: "Clark Terry", img: 'images/hero/clark-terry-flugelhorn.webp', size: [1536, 1024], box: [0.263, 0.07, 0.729, 0.859], wiki: '', alt: "Drawing of Clark Terry playing the flugelhorn, one arm raised" },
     { name: "Donald Byrd", img: 'images/hero/donald-byrd-holding.webp', size: [1536, 1024], box: [0.367, 0.031, 0.581, 0.953], wiki: '', alt: "Drawing of Donald Byrd holding his trumpet" },
-    { name: "Donald Byrd", img: 'images/hero/donald-byrd-playing.webp', size: [1536, 1024], box: [0.352, 0.043, 0.56, 0.93], wiki: '', alt: "Drawing of Donald Byrd seated, playing the trumpet" }
+    { name: "Donald Byrd", img: 'images/hero/donald-byrd-playing.webp', size: [1536, 1024], box: [0.352, 0.043, 0.56, 0.93], wiki: '', alt: "Drawing of Donald Byrd seated, playing the trumpet" },
+    { name: "Lew Soloff", img: 'images/hero/lew-soloff-holding.webp', size: [1536, 1024], box: [0.424, 0.031, 0.549, 0.93], wiki: '', alt: "Drawing of Lew Soloff in a fedora, holding his trumpet" },
+    { name: "Maurice André", img: 'images/hero/maurice-andre-playing.webp', size: [1536, 1024], box: [0.37, 0.031, 0.607, 0.934], wiki: '', alt: "Drawing of Maurice André playing the trumpet beside three trumpets on a table" },
+    { name: "Art Farmer", img: 'images/hero/art-farmer-flumpet.webp', size: [1536, 1024], box: [0.302, 0.043, 0.674, 0.895], wiki: '', alt: "Drawing of Art Farmer playing his flumpet" },
+    { name: "Hugh Masekela", img: 'images/hero/hugh-masekela-singing.webp', size: [1536, 1024], box: [0.32, 0.039, 0.648, 0.918], wiki: '', alt: "Drawing of Hugh Masekela singing at the microphone, holding his flugelhorn" },
+    { name: "Ray Anthony", img: 'images/hero/ray-anthony-smiling.webp', size: [1536, 1024], box: [0.362, 0.031, 0.609, 0.934], wiki: '', alt: "Drawing of Ray Anthony smiling, holding his trumpet" }
 ];
