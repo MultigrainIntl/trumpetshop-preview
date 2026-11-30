@@ -198,7 +198,8 @@ window.ENC_MUSICIANS = {
   "Louis Armstrong": "louis-armstrong", "Maynard Ferguson": "maynard-ferguson", "Miles Davis": "miles-davis",
   "Rafael Méndez": "rafael-mendez", "Roy Eldridge": "roy-eldridge", "Snooky Young": "snooky-young", "Trombone Shorty": "trombone-shorty",
   "Wynton Marsalis": "wynton-marsalis",
-  "Lew Soloff": "lew-soloff", "Maurice André": "maurice-andre", "Art Farmer": "art-farmer", "Hugh Masekela": "hugh-masekela", "Ray Anthony": "ray-anthony"
+  "Lew Soloff": "lew-soloff", "Maurice André": "maurice-andre", "Art Farmer": "art-farmer", "Hugh Masekela": "hugh-masekela", "Ray Anthony": "ray-anthony",
+  "Al Hirt": "al-hirt", "Blue Mitchell": "blue-mitchell", "Buck Clayton": "buck-clayton", "Christian Scott aTunde Adjuah": "christian-scott-atunde-adjuah", "Cootie Williams": "cootie-williams", "Don Cherry": "don-cherry", "Enrico Rava": "enrico-rava", "Harry Edison": "harry-edison", "Håkan Hardenberger": "hakan-hardenberger", "Kenny Dorham": "kenny-dorham", "Lester Bowie": "lester-bowie", "Nat Adderley": "nat-adderley", "Roy Hargrove": "roy-hargrove", "Sergei Nakariakov": "sergei-nakariakov", "Terence Blanchard": "terence-blanchard", "Thad Jones": "thad-jones", "Tine Thing Helseth": "tine-thing-helseth", "Tomasz Stańko": "tomasz-stanko", "Woody Shaw": "woody-shaw"
 };
 
 window.HERO_PLAYERS = [
@@ -251,5 +252,35 @@ window.HERO_PLAYERS = [
     { name: "Maurice André", img: 'images/hero/maurice-andre-playing.webp', size: [1536, 1024], box: [0.37, 0.031, 0.607, 0.934], wiki: '', alt: "Drawing of Maurice André playing the trumpet beside three trumpets on a table" },
     { name: "Art Farmer", img: 'images/hero/art-farmer-flumpet.webp', size: [1536, 1024], box: [0.302, 0.043, 0.674, 0.895], wiki: '', alt: "Drawing of Art Farmer playing his flumpet" },
     { name: "Hugh Masekela", img: 'images/hero/hugh-masekela-singing.webp', size: [1536, 1024], box: [0.32, 0.039, 0.648, 0.918], wiki: '', alt: "Drawing of Hugh Masekela singing at the microphone, holding his flugelhorn" },
-    { name: "Ray Anthony", img: 'images/hero/ray-anthony-smiling.webp', size: [1536, 1024], box: [0.362, 0.031, 0.609, 0.934], wiki: '', alt: "Drawing of Ray Anthony smiling, holding his trumpet" }
+    { name: "Ray Anthony", img: 'images/hero/ray-anthony-smiling.webp', size: [1536, 1024], box: [0.362, 0.031, 0.609, 0.934], wiki: '', alt: "Drawing of Ray Anthony smiling, holding his trumpet" },
+    { name: "Håkan Hardenberger", img: 'images/hero/hakan-hardenberger-seated.webp', size: [1536, 1024], box: [0.37, 0.047, 0.56, 0.898], wiki: '', alt: "Drawing of Håkan Hardenberger, seated" },
+    { name: "Håkan Hardenberger", img: 'images/hero/hakan-hardenberger-holding.webp', size: [1536, 1024], box: [0.24, 0.043, 0.729, 0.906], wiki: '', alt: "Drawing of Håkan Hardenberger, holding" },
+    { name: "Woody Shaw", img: 'images/hero/woody-shaw-seated.webp', size: [1536, 1024], box: [0.435, 0.043, 0.414, 0.906], wiki: '', alt: "Drawing of Woody Shaw, seated" },
+    { name: "Woody Shaw", img: 'images/hero/woody-shaw-playing.webp', size: [1536, 1024], box: [0.401, 0.043, 0.5, 0.902], wiki: '', alt: "Drawing of Woody Shaw, playing" },
+    { name: "Nat Adderley", img: 'images/hero/nat-adderley-gesturing.webp', size: [1536, 1024], box: [0.372, 0.047, 0.555, 0.898], wiki: '', alt: "Drawing of Nat Adderley, gesturing" },
+    { name: "Nat Adderley", img: 'images/hero/nat-adderley-playing.webp', size: [1536, 1024], box: [0.159, 0.039, 0.807, 0.91], wiki: '', alt: "Drawing of Nat Adderley, playing" },
+    { name: "Don Cherry", img: 'images/hero/don-cherry-playing.webp', size: [1536, 1024], box: [0.281, 0.039, 0.685, 0.91], wiki: '', alt: "Drawing of Don Cherry, playing" },
+    { name: "Don Cherry", img: 'images/hero/don-cherry-striding.webp', size: [1536, 1024], box: [0.362, 0.047, 0.573, 0.906], wiki: '', alt: "Drawing of Don Cherry, striding" },
+    { name: "Blue Mitchell", img: 'images/hero/blue-mitchell-holding.webp', size: [1536, 1024], box: [0.427, 0.039, 0.445, 0.914], wiki: '', alt: "Drawing of Blue Mitchell, holding with his trumpet" },
+    { name: "Tomasz Stańko", img: 'images/hero/tomasz-stanko-crouching.webp', size: [1536, 1024], box: [0.427, 0.039, 0.445, 0.918], wiki: '', alt: "Drawing of Tomasz Stańko, crouching" },
+    { name: "Terence Blanchard", img: 'images/hero/terence-blanchard-leaning.webp', size: [1536, 1024], box: [0.346, 0.051, 0.607, 0.898], wiki: '', alt: "Drawing of Terence Blanchard, leaning" },
+    { name: "Lester Bowie", img: 'images/hero/lester-bowie-playing.webp', size: [1536, 1024], box: [0.289, 0.043, 0.68, 0.906], wiki: '', alt: "Drawing of Lester Bowie, playing" },
+    { name: "Kenny Dorham", img: 'images/hero/kenny-dorham-playing.webp', size: [1536, 1024], box: [0.232, 0.043, 0.737, 0.902], wiki: '', alt: "Drawing of Kenny Dorham, playing" },
+    { name: "Kenny Dorham", img: 'images/hero/kenny-dorham-seated.webp', size: [1536, 1024], box: [0.424, 0.039, 0.448, 0.91], wiki: '', alt: "Drawing of Kenny Dorham, seated" },
+    { name: "Buck Clayton", img: 'images/hero/buck-clayton-playing.webp', size: [1536, 1024], box: [0.305, 0.039, 0.661, 0.91], wiki: '', alt: "Drawing of Buck Clayton, playing" },
+    { name: "Buck Clayton", img: 'images/hero/buck-clayton-standing.webp', size: [1536, 1024], box: [0.344, 0.039, 0.609, 0.91], wiki: '', alt: "Drawing of Buck Clayton, standing" },
+    { name: "Enrico Rava", img: 'images/hero/enrico-rava-holding.webp', size: [1536, 1024], box: [0.258, 0.055, 0.708, 0.895], wiki: '', alt: "Drawing of Enrico Rava, holding" },
+    { name: "Christian Scott aTunde Adjuah", img: 'images/hero/christian-scott-atunde-adjuah-playing.webp', size: [1536, 1024], box: [0.286, 0.055, 0.68, 0.895], wiki: '', alt: "Drawing of Christian Scott aTunde Adjuah, playing" },
+    { name: "Christian Scott aTunde Adjuah", img: 'images/hero/christian-scott-atunde-adjuah-seated.webp', size: [1536, 1024], box: [0.448, 0.043, 0.401, 0.91], wiki: '', alt: "Drawing of Christian Scott aTunde Adjuah, seated" },
+    { name: "Harry Edison", img: 'images/hero/harry-edison-playing.webp', size: [1536, 1024], box: [0.32, 0.039, 0.648, 0.91], wiki: '', alt: "Drawing of Harry Edison, playing" },
+    { name: "Sergei Nakariakov", img: 'images/hero/sergei-nakariakov-seated.webp', size: [1536, 1024], box: [0.422, 0.039, 0.456, 0.914], wiki: '', alt: "Drawing of Sergei Nakariakov, seated" },
+    { name: "Sergei Nakariakov", img: 'images/hero/sergei-nakariakov-standing.webp', size: [1536, 1024], box: [0.536, 0.043, 0.227, 0.91], wiki: '', alt: "Drawing of Sergei Nakariakov, standing" },
+    { name: "Thad Jones", img: 'images/hero/thad-jones-playing.webp', size: [1536, 1024], box: [0.164, 0.043, 0.799, 0.902], wiki: '', alt: "Drawing of Thad Jones, playing" },
+    { name: "Thad Jones", img: 'images/hero/thad-jones-seated.webp', size: [1536, 1024], box: [0.367, 0.051, 0.565, 0.898], wiki: '', alt: "Drawing of Thad Jones, seated" },
+    { name: "Al Hirt", img: 'images/hero/al-hirt-playing.webp', size: [1536, 1024], box: [0.365, 0.043, 0.568, 0.906], wiki: '', alt: "Drawing of Al Hirt, playing" },
+    { name: "Al Hirt", img: 'images/hero/al-hirt-standing.webp', size: [1536, 1024], box: [0.508, 0.039, 0.284, 0.914], wiki: '', alt: "Drawing of Al Hirt, standing" },
+    { name: "Cootie Williams", img: 'images/hero/cootie-williams-muted-playing.webp', size: [1536, 1024], box: [0.38, 0.039, 0.536, 0.902], wiki: '', alt: "Drawing of Cootie Williams playing trumpet with a hand-held mute" },
+    { name: "Tine Thing Helseth", img: 'images/hero/tine-thing-helseth-holding.webp', size: [1536, 1024], box: [0.424, 0.047, 0.445, 0.902], wiki: '', alt: "Drawing of Tine Thing Helseth, holding" },
+    { name: "Roy Hargrove", img: 'images/hero/roy-hargrove-muted-playing.webp', size: [1536, 1024], box: [0.221, 0.043, 0.747, 0.906], wiki: '', alt: "Drawing of Roy Hargrove playing trumpet with a hand-held mute" },
+    { name: "Roy Hargrove", img: 'images/hero/roy-hargrove-seated.webp', size: [1536, 1024], box: [0.435, 0.039, 0.43, 0.91], wiki: '', alt: "Drawing of Roy Hargrove, seated" }
 ];
