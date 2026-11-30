@@ -190,13 +190,13 @@ window.rotateHero = function (opts) {
 
 /* Encyclopedia page for each musician in HERO_PLAYERS: encyclopedia/musicians/<slug>.html */
 window.ENC_MUSICIANS = {
-  "Adolph Herseth": "adolph-herseth", "Alison Balsom": "alison-balsom", "Arturo Sandoval": "arturo-sandoval",
+  "Adolph Herseth": "adolph-herseth", "Alison Balsom": "alison-balsom", "Allen Vizzutti": "allen-vizzutti", "Arturo Sandoval": "arturo-sandoval",
   "Bunny Berigan": "bunny-berigan", "Chet Baker": "chet-baker", "Chris Botti": "chris-botti",
-  "Chuck Mangione": "chuck-mangione", "Clifford Brown": "clifford-brown", "Clora Bryant": "clora-bryant",
-  "Dizzy Gillespie": "dizzy-gillespie", "Doc Severinsen": "doc-severinsen", "Duško Gojković": "dusko-gojkovic", "Freddie Hubbard": "freddie-hubbard",
+  "Chuck Mangione": "chuck-mangione", "Clark Terry": "clark-terry", "Clifford Brown": "clifford-brown", "Clora Bryant": "clora-bryant",
+  "Dizzy Gillespie": "dizzy-gillespie", "Donald Byrd": "donald-byrd", "Doc Severinsen": "doc-severinsen", "Duško Gojković": "dusko-gojkovic", "Freddie Hubbard": "freddie-hubbard",
   "Gabriel Mervine": "gabriel-mervine", "Laura Jurd": "laura-jurd", "Lee Morgan": "lee-morgan",
   "Louis Armstrong": "louis-armstrong", "Maynard Ferguson": "maynard-ferguson", "Miles Davis": "miles-davis",
-  "Rafael Méndez": "rafael-mendez", "Roy Eldridge": "roy-eldridge", "Trombone Shorty": "trombone-shorty",
+  "Rafael Méndez": "rafael-mendez", "Roy Eldridge": "roy-eldridge", "Snooky Young": "snooky-young", "Trombone Shorty": "trombone-shorty",
   "Wynton Marsalis": "wynton-marsalis"
 };
 
@@ -239,5 +239,11 @@ window.HERO_PLAYERS = [
     { name: "Chuck Mangione", img: 'images/hero/chuck-mangione-laughing.webp', box: [0.393, 0.018, 0.574, 0.963], wiki: 'https://en.wikipedia.org/wiki/Chuck_Mangione', alt: "Drawing of Chuck Mangione in his hat, laughing and hugging his flugelhorn" },
     { name: "Chuck Mangione", img: 'images/hero/chuck-mangione-dancing.webp', box: [0.453, 0.021, 0.466, 0.957], wiki: 'https://en.wikipedia.org/wiki/Chuck_Mangione', alt: "Drawing of Chuck Mangione in his hat, dancing with his flugelhorn" },
     { name: "Adolph Herseth", img: 'images/hero/adolph-herseth.webp', box: [0.361, 0.035, 0.616, 0.918], wiki: 'https://en.wikipedia.org/wiki/Adolph_Herseth', alt: "Drawing of Adolph Herseth in white tie, holding his trumpet" },
-    { name: "Duško Gojković", img: 'images/hero/dusko-gojkovic-flugelhorn.webp', size: [1536, 1024], box: [0.227, 0.016, 0.75, 0.953], wiki: '', alt: "Drawing of Duško Gojković playing the flugelhorn" }
+    { name: "Duško Gojković", img: 'images/hero/dusko-gojkovic-flugelhorn.webp', size: [1536, 1024], box: [0.227, 0.016, 0.75, 0.953], wiki: '', alt: "Drawing of Duško Gojković playing the flugelhorn" },
+    { name: "Allen Vizzutti", img: 'images/hero/allen-vizzutti-holding.webp', size: [1536, 1024], box: [0.464, 0.031, 0.469, 0.941], wiki: '', alt: "Drawing of Allen Vizzutti holding his trumpet" },
+    { name: "Allen Vizzutti", img: 'images/hero/allen-vizzutti-playing.webp', size: [1536, 1024], box: [0.242, 0.113, 0.734, 0.844], wiki: '', alt: "Drawing of Allen Vizzutti playing the trumpet" },
+    { name: "Snooky Young", img: 'images/hero/snooky-young-holding.webp', size: [1536, 1024], box: [0.378, 0.043, 0.521, 0.906], wiki: '', alt: "Drawing of Snooky Young in a cap, smiling and holding his trumpet" },
+    { name: "Clark Terry", img: 'images/hero/clark-terry-flugelhorn.webp', size: [1536, 1024], box: [0.263, 0.07, 0.729, 0.859], wiki: '', alt: "Drawing of Clark Terry playing the flugelhorn, one arm raised" },
+    { name: "Donald Byrd", img: 'images/hero/donald-byrd-holding.webp', size: [1536, 1024], box: [0.367, 0.031, 0.581, 0.953], wiki: '', alt: "Drawing of Donald Byrd holding his trumpet" },
+    { name: "Donald Byrd", img: 'images/hero/donald-byrd-playing.webp', size: [1536, 1024], box: [0.352, 0.043, 0.56, 0.93], wiki: '', alt: "Drawing of Donald Byrd seated, playing the trumpet" }
 ];
