@@ -167,3 +167,11 @@ tbody tr:hover { background: #fbfaf6; }
   .card-name { font-size: 18px; }
   .card-meta { font-size: 13px; }
 }
+/* Albums page: sort buttons (GAJ 2026-11-29: "sort by Musician") */
+.sort-by { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; font-size: 15px; color: var(--ink-2); }
+.sort-by [role="group"] { display: inline-flex; }
+.sort-by button { font: 600 15px var(--sans); padding: 8px 16px; min-height: 40px; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
+.sort-by button + button { border-left: 0; }
+.sort-by button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.sort-by button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.sort-by[hidden] { display: none; }
