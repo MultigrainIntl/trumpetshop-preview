@@ -3,12 +3,19 @@
   "name": "Martin Committee Trumpet, M Bore, Lacquer 1943",
   "make": "Martin",
   "price": 2995,
+  "status": "archived",
   "description": "Very rare 1943 Committee according to the Rob Stewart serial number list. Refurbished.",
   "bore": "M Bore (old listing)",
+  "bell": "",
+  "valves": "",
+  "inspected_by": "",
+  "inspection_date": "",
   "history": "Very rare 1943 Committee according to the Rob Stewart serial number list. (old listing)",
-  "status": "archived",
   "condition": "",
-  "photos": [],
+  "reverb_condition": "",
+  "photos": [
+    "/images/horns/pasted-image-1796161772963.webp"
+  ],
   "source_page": "UsedHorns-6.html",
   "archived": "2022-06-26"
 }
