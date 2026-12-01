@@ -3,11 +3,16 @@
   "name": "Bach Stradivarius 37 Silver + Case ~1970",
   "make": "Bach",
   "price": 1495,
-  "history": "Early Elkhart. (old listing)",
   "status": "on_hold",
   "description": "Excellent early Elkhart. Corporation bell.",
+  "bore": "",
   "bell": "Corporation bell (old listing)",
-  "condition": "",
+  "valves": "",
+  "inspected_by": "",
+  "inspection_date": "",
+  "history": "Early Elkhart. (old listing)",
+  "condition": "USED_EXCELLENT",
+  "reverb_condition": "Excellent",
   "photos": [
     "/images/horns/pasted-image-1795821398085.webp",
     "/images/horns/8ca193b12dvy1p6s0nijbyx5sw6l0j1ybpsvdoci.webp"
