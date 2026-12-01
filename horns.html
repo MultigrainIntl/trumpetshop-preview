@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nh.css">
 </head>
 <body>
 
@@ -15,11 +16,11 @@
   <div class="inner"><strong>Design sample, not a live site.</strong> These horns and prices come from the old site's archived pages (2009 to 2023) and are not current. Striped boxes mark where Charley's photos go.</div>
 </div>
 
-<header class="site-head">
+<header class="site-head nh-head">
   <div class="inner">
-    <a class="wordmark" href="index.html" aria-label="The Trumpet Shop, home">
-      <b>The Trumpet Shop</b>
-      <span>Used, vintage &amp; new trumpets</span>
+    <a class="nh-logo" href="index.html" aria-label="The Trumpet Shop, home">
+      <img src="images/brand/logo-wide-800.webp" srcset="images/brand/logo-wide-800.webp 800w, images/brand/logo-wide.webp 1894w"
+           sizes="(max-width: 820px) 300px, 400px" width="800" height="233" alt="TheTrumpetShop.com">
     </a>
     <nav class="nav" aria-label="Main">
       <a href="horns.html" aria-current="page">Used &amp; vintage</a>
@@ -30,7 +31,6 @@
       <a href="about.html">About</a>
       <a href="index.html#contact">Contact</a>
     </nav>
-    <div class="head-contact"><a href="tel:+12018701456">(201) 870-1456</a></div>
     <form class="search" role="search" action="horns.html" id="search-form">
       <label class="sr-only" for="q">Search horns</label>
       <input id="q" name="q" type="search" placeholder="Search: make, model, year, item #" autocomplete="off">
