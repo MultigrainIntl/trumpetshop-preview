@@ -36,7 +36,8 @@ collections:
     format: json
     extension: json
     identifier_field: item_no
-    preview_path: 'horn.html#{{slug}}'
+    # Sveltia adds this to the bare domain, so it must include the site folder. Change it when the site moves to its own domain.
+    preview_path: 'trumpetshop-preview/horn.html#{{slug}}'
     slug: '{{item_no}}'
     summary: '{{name}} · ${{price}} · {{status}}'
     sortable_fields: [name, price, status, make]
@@ -55,6 +56,12 @@ collections:
           - { label: Sold, value: sold }
           - { label: 'Archived (old listing, not for sale)', value: archived }
       - { name: description, label: Description and condition notes, widget: text, required: false, hint: 'In your own words: condition, how it plays, what is included.' }
+      - { name: bore, label: Bore, widget: string, required: false, hint: 'As measured, e.g. .459" (ML). Leave empty if not measured; the page will say "Not measured".' }
+      - { name: bell, label: Bell, widget: string, required: false, hint: 'e.g. 4 7/8" yellow brass, #37. Leave empty if not measured.' }
+      - { name: valves, label: Valves, widget: string, required: false, hint: 'e.g. Monel, tight, good compression. Leave empty if not checked.' }
+      - { name: inspected_by, label: Inspected by, widget: string, required: false, hint: 'Who looked the horn over, e.g. Charley.' }
+      - { name: inspection_date, label: Inspection date, widget: datetime, required: false, time_format: false, format: 'YYYY-MM-DD', picker_utc: true }
+      - { name: history, label: History & research, widget: text, required: false, hint: 'Facts about this horn or its era. Say where each fact comes from (a book, serial-number list, or website).' }
       - name: condition
         label: eBay condition
         widget: select
@@ -69,6 +76,20 @@ collections:
           - { label: New, value: NEW }
           - { label: New (other), value: NEW_OTHER }
           - { label: For parts / not working, value: FOR_PARTS_OR_NOT_WORKING }
+      - name: reverb_condition
+        label: Reverb condition
+        widget: select
+        required: false
+        hint: Needed only to send the horn to Reverb. Choose it yourself; we never guess.
+        options:
+          - { label: Mint, value: Mint }
+          - { label: Excellent, value: Excellent }
+          - { label: Very Good, value: Very Good }
+          - { label: Good, value: Good }
+          - { label: Fair, value: Fair }
+          - { label: Poor, value: Poor }
+          - { label: Non Functioning, value: Non Functioning }
+          - { label: Brand New, value: Brand New }
       - name: photos
         label: Photos
         widget: image

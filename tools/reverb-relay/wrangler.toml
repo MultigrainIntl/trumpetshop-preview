@@ -1,0 +1,10 @@
+# Cloudflare settings for the Reverb relay. See README.md before putting it online.
+# Charley's Reverb key is NOT stored here. It is added as a secret in the Cloudflare dashboard.
+name = "trumpetshop-reverb"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+REVERB_ENV = "sandbox"   # Reverb's test site. Change to "production" only after a sandbox draft is checked.
+SHIPPING_PROFILE_ID = ""  # Charley's Reverb shipping profile number.
+CATEGORY_UUID = ""        # Reverb category for trumpets; confirm at hookup.
