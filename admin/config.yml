@@ -36,7 +36,8 @@ collections:
     format: json
     extension: json
     identifier_field: item_no
-    preview_path: 'horn.html#{{slug}}'
+    # Sveltia adds this to the bare domain, so it must include the site folder. Change it when the site moves to its own domain.
+    preview_path: 'trumpetshop-preview/horn.html#{{slug}}'
     slug: '{{item_no}}'
     summary: '{{name}} · ${{price}} · {{status}}'
     sortable_fields: [name, price, status, make]
