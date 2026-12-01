@@ -175,3 +175,10 @@ tbody tr:hover { background: #fbfaf6; }
 .sort-by button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .sort-by button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 .sort-by[hidden] { display: none; }
+/* Step 2 fields: training and career; qualifications and disagreements stay visible */
+.career-sec { max-width: 860px; margin: 8px 0 26px; }
+.career-sec h3 { font: 500 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); margin: 18px 0 6px; }
+.career { margin: 0; padding-left: 20px; }
+.career li { margin: 0 0 6px; font-size: 17px; line-height: 1.5; }
+.qual { color: var(--ink-2); font-size: .92em; }
+.conflict { display: inline-block; color: var(--warn); font-size: .92em; }
