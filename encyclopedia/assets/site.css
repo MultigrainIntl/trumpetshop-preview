@@ -180,3 +180,10 @@ th.sortable { padding: 0; }
 .th-sort:hover { color: var(--ink); }
 .th-sort:focus-visible { outline: 3px solid var(--brass); outline-offset: -3px; }
 @media (max-width: 560px) { .th-sort { padding: 7px 8px; } }
+/* Step 2 fields: training and career; qualifications and disagreements stay visible */
+.career-sec { max-width: 860px; margin: 8px 0 26px; }
+.career-sec h3 { font: 500 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); margin: 18px 0 6px; }
+.career { margin: 0; padding-left: 20px; }
+.career li { margin: 0 0 6px; font-size: 17px; line-height: 1.5; }
+.qual { color: var(--ink-2); font-size: .92em; }
+.conflict { display: inline-block; color: var(--warn); font-size: .92em; }
