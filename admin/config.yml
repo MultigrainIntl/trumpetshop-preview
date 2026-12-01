@@ -76,6 +76,20 @@ collections:
           - { label: New, value: NEW }
           - { label: New (other), value: NEW_OTHER }
           - { label: For parts / not working, value: FOR_PARTS_OR_NOT_WORKING }
+      - name: reverb_condition
+        label: Reverb condition
+        widget: select
+        required: false
+        hint: Needed only to send the horn to Reverb. Choose it yourself; we never guess.
+        options:
+          - { label: Mint, value: Mint }
+          - { label: Excellent, value: Excellent }
+          - { label: Very Good, value: Very Good }
+          - { label: Good, value: Good }
+          - { label: Fair, value: Fair }
+          - { label: Poor, value: Poor }
+          - { label: Non Functioning, value: Non Functioning }
+          - { label: Brand New, value: Brand New }
       - name: photos
         label: Photos
         widget: image

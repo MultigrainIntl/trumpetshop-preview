@@ -91,6 +91,7 @@
         <p class="reach">Or call <a href="tel:+12018701456">(201) 870-1456</a> · <a id="h-mail" href="mailto:info@thetrumpetshop.com">info@TheTrumpetShop.com</a></p>
         <a class="btn ghost" id="edit-link" href="admin/">Edit this horn (shop staff)</a>
         <button type="button" class="btn ghost" id="ebay-btn" aria-controls="ebay-panel" aria-expanded="false">Send to eBay (shop staff)</button>
+        <button type="button" class="btn ghost" id="reverb-btn" aria-controls="reverb-panel" aria-expanded="false">Send to Reverb (shop staff)</button>
 
         <section class="card" aria-labelledby="cond-title">
           <h2 id="cond-title">Condition</h2>
@@ -132,6 +133,23 @@
         <dl class="ledger" id="ebay-fields"></dl>
         <h4>Listing description</h4>
         <div class="ebay-desc" id="ebay-desc"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ebay" id="reverb-panel" aria-labelledby="reverb-title" hidden>
+    <div class="inner">
+      <div class="section-head">
+        <h2 id="reverb-title">Send to Reverb</h2>
+        <span class="practice">Practice mode · nothing is sent</span>
+      </div>
+      <p class="ebay-lede">This is what the tool will send to the shop's Reverb account for this horn. It creates a <strong>draft</strong>. Charley reviews it on Reverb and publishes it himself.</p>
+      <ol class="ebay-steps" id="reverb-steps"></ol>
+      <div class="ebay-draft">
+        <h3>The Reverb draft</h3>
+        <dl class="ledger" id="reverb-fields"></dl>
+        <h4>Listing description</h4>
+        <div class="ebay-desc" id="reverb-desc"></div>
       </div>
     </div>
   </section>
@@ -331,7 +349,53 @@
     ebayBtn.setAttribute('aria-expanded', 'true');
     ebayPanel.scrollIntoView();
   }
-  ebayBtn.addEventListener('click', function () { ebayPanel.hidden ? openEbay() : closeEbay(); });
+  ebayBtn.addEventListener('click', function () { closeReverb(); ebayPanel.hidden ? openEbay() : closeEbay(); });
+
+  /* Send to Reverb preview (practice mode): shows the draft the Reverb connection will create. Nothing is sent. */
+  var reverbBtn = document.getElementById('reverb-btn');
+  var reverbPanel = document.getElementById('reverb-panel');
+  function closeReverb() { reverbPanel.hidden = true; reverbBtn.setAttribute('aria-expanded', 'false'); }
+  window.addEventListener('hashchange', closeReverb);
+  function yearFromName(name) {
+    // Only a year already written in the horn's name; never estimated.
+    var m = /(~?\b(1[89]\d\d|20\d\d)(s|-\d{4})?\b)/.exec(name);
+    return m ? m[1] : '';
+  }
+  function openReverb() {
+    var h = T.byId(decodeURIComponent(location.hash.replace(/^#/, '')));
+    if (!h) return;
+    var photos = h.photos || [];
+    var cond = h.reverb_condition || '';
+    var year = yearFromName(h.name);
+    document.getElementById('reverb-steps').innerHTML = [
+      step('ok', 'Draft built from this horn: title, make, price, description, item number.'),
+      step(photos.length ? 'ok' : 'miss', photos.length ? photos.length + ' photo(s) ready.' : 'Photos. Reverb needs at least one photo to publish.'),
+      step(cond ? 'ok' : 'miss', cond ? 'Reverb condition: ' + T.esc(cond) + '.' : 'Reverb condition. Charley picks it on the staff page (for example “Excellent”). We never guess.'),
+      step('wait', 'Model. Reverb reads it from the title; Charley checks it on the draft.'),
+      step('wait', 'Shipping. Charley sets up a shipping profile on Reverb once (Reverb only allows this on its own site).'),
+      step('wait', 'Connection to the shop’s Reverb account. Needs Charley’s Reverb key, entered by Charley.'),
+      step('wait', 'Charley reviews the draft on Reverb and presses Publish.')
+    ].join('');
+    document.getElementById('reverb-fields').innerHTML =
+      row('Title', h.name) +
+      row('Make', h.make) +
+      row('Price', T.money(h.price) + ' USD') +
+      row('Condition', cond || 'Not chosen yet', !cond) +
+      row('Year', year || 'Not in the name', !year) +
+      row('Photos', photos.length ? photos.length + ' photo(s)' : 'None yet', !photos.length) +
+      row('Shop item number (SKU)', 'TTS-' + h.id);
+    var specs = [['Bore', h.bore], ['Bell', h.bell], ['Valves', h.valves]].filter(function (s) { return s[1]; });
+    document.getElementById('reverb-desc').innerHTML =
+      '<p><b>' + T.esc(h.name) + '</b></p>' +
+      (h.description ? '<p>' + T.esc(h.description) + '</p>' : '') +
+      specs.map(function (s) { return '<p>' + T.esc(s[0]) + ': ' + T.esc(s[1]) + '</p>'; }).join('') +
+      '<p>Item #' + T.esc(h.item_no) + '</p>' +
+      '<p>Every horn is checked in person by The Trumpet Shop before it ships. Expedited shipping with full insurance.</p>';
+    reverbPanel.hidden = false;
+    reverbBtn.setAttribute('aria-expanded', 'true');
+    reverbPanel.scrollIntoView();
+  }
+  reverbBtn.addEventListener('click', function () { closeEbay(); reverbPanel.hidden ? openReverb() : closeReverb(); });
 
   // Staff: open this horn on the staff page (Sveltia CMS entry address).
   function setEditLink() {
