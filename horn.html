@@ -103,16 +103,16 @@
             <dl class="ledger">
               <div><dt>Item number</dt><dd id="l-item"></dd></div>
               <div><dt>Make</dt><dd id="l-make"></dd></div>
-              <div><dt>Bore</dt><dd class="unknown">Not measured</dd></div>
-              <div><dt>Bell</dt><dd class="unknown">Not measured</dd></div>
-              <div><dt>Valves</dt><dd class="unknown">Not recorded</dd></div>
-              <div><dt>Inspected by</dt><dd class="unknown">Not recorded</dd></div>
-              <div><dt>Inspection date</dt><dd class="unknown">Not recorded</dd></div>
+              <div><dt>Bore</dt><dd id="l-bore"></dd></div>
+              <div><dt>Bell</dt><dd id="l-bell"></dd></div>
+              <div><dt>Valves</dt><dd id="l-valves"></dd></div>
+              <div><dt>Inspected by</dt><dd id="l-inspected-by"></dd></div>
+              <div><dt>Inspection date</dt><dd id="l-inspection-date"></dd></div>
             </dl>
           </div>
           <div class="part">
             <h3>History &amp; research</h3>
-            <p class="src">Nothing recorded yet. Facts about this horn's era appear here only with a source.</p>
+            <p class="src" id="h-history"></p>
           </div>
         </section>
       </div>
@@ -225,6 +225,26 @@
     set('h-item', h.item_no);
     set('l-item', '#' + h.item_no);
     set('l-make', h.make);
+    // Ledger rows: show what the staff page holds; an empty box keeps the "not recorded" wording.
+    function ledger(elId, value, emptyText) {
+      var el = document.getElementById(elId);
+      var v = (value == null ? '' : String(value)).trim();
+      el.textContent = v || emptyText;
+      el.className = v ? '' : 'unknown';
+    }
+    function fullDate(d) {
+      var dt = new Date(d + 'T12:00:00');
+      return isNaN(dt) ? d : dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    }
+    ledger('l-bore', h.bore, 'Not measured');
+    ledger('l-bell', h.bell, 'Not measured');
+    ledger('l-valves', h.valves, 'Not recorded');
+    ledger('l-inspected-by', h.inspected_by, 'Not recorded');
+    ledger('l-inspection-date', h.inspection_date ? fullDate(String(h.inspection_date).slice(0, 10)) : '', 'Not recorded');
+    var hist = (h.history || '').trim();
+    var histEl = document.getElementById('h-history');
+    histEl.textContent = hist || "Nothing recorded yet. Facts about this horn's era appear here only with a source.";
+    histEl.style.whiteSpace = hist ? 'pre-line' : '';
     set('h-desc', h.description ? '"' + h.description + '"' : 'No condition notes yet.');
     set('h-src', h.source_page
       ? "The shop's note on the old site's " + pageName(h.source_page) + ', archived ' + monthYear(h.archived) + '.'

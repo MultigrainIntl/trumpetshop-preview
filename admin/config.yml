@@ -55,6 +55,12 @@ collections:
           - { label: Sold, value: sold }
           - { label: 'Archived (old listing, not for sale)', value: archived }
       - { name: description, label: Description and condition notes, widget: text, required: false, hint: 'In your own words: condition, how it plays, what is included.' }
+      - { name: bore, label: Bore, widget: string, required: false, hint: 'As measured, e.g. .459" (ML). Leave empty if not measured; the page will say "Not measured".' }
+      - { name: bell, label: Bell, widget: string, required: false, hint: 'e.g. 4 7/8" yellow brass, #37. Leave empty if not measured.' }
+      - { name: valves, label: Valves, widget: string, required: false, hint: 'e.g. Monel, tight, good compression. Leave empty if not checked.' }
+      - { name: inspected_by, label: Inspected by, widget: string, required: false, hint: 'Who looked the horn over, e.g. Charley.' }
+      - { name: inspection_date, label: Inspection date, widget: datetime, required: false, time_format: false, format: 'YYYY-MM-DD', picker_utc: true }
+      - { name: history, label: History & research, widget: text, required: false, hint: 'Facts about this horn or its era. Say where each fact comes from (a book, serial-number list, or website).' }
       - name: condition
         label: eBay condition
         widget: select
